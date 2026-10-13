@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Olivia | Fashion Store</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+  <header class="site-header">
+
+    <!-- Top Header -->
+    <div class="top-header container">
+
+      <form class="search-bar" role="search">
+        <input
+          type="search"
+          placeholder="Search..."
+          aria-label="Search products"
+        />
+        <button type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <a href="#" class="logo" aria-label="Olivia home">
+        <img src="./images/logo.png" alt="Olivia Fashion Store" />
+      </a>
+
+      <div class="header-actions">
+        <a href="#" aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+        </a>
+
+        <a href="#" aria-label="My account">
+          <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="#" class="cart-icon" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+      <div class="nav-inner container">
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Cosmetic</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+
+        <p class="shipping-text">
+          Free shipping for orders over $200
+        </p>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Banners -->
+  <main>
+    <section class="hero-section container">
+
+      <!-- Main Banner -->
+      <article class="banner banner-main">
+        <div class="banner-content main-content">
+          <h1>Trendy<br />Fashion Clothes</h1>
+          <p>New Spring Collection Sale Up to <strong>-30% off</strong></p>
+          <a href="#" class="shop-btn">Shop Now</a>
+        </div>
+      </article>
+
+      <!-- Right Side Banners -->
+      <div class="side-banners">
+
+        <article class="banner banner-secondary">
+          <img
+            src="./images/banner-2.jpg"
+            alt="Women's fashion collection"
+          />
+
+          <div class="banner-content">
+            <h2>25% off<br />Everything</h2>
+            <a href="#" class="text-link">Shop Now</a>
+          </div>
+        </article>
+
+        <article class="banner banner-tertiary">
+          <img
+            src="./images/banner-3.jpg"
+            alt="Men's winter fashion collection"
+          />
+
+          <div class="banner-content men-content">
+            <p>Up to 75% off</p>
+            <h2>Men Collection</h2>
+            <a href="#" class="text-link">Shop Now</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+     <section class="trending-section">
+
+    <!-- Left Sidebar -->
+    <aside class="top-sellers">
+      <h3>Top Seller Products</h3>
+      <div class="top-products">
+        
+      </div>
+    </aside>
+
+    <!-- Right Product Section -->
+    <div class="trending-products">
+
+      <div class="section-header">
+
+        <h2>We Love Trend</h2>
+
+        <div class="product-controls">
+
+          <div class="category-tabs">
+            <button class="tab active" data-category="featured">
+              Featured
+            </button>
+
+            <button class="tab" data-category="latest">
+              Latest
+            </button>
+
+            <button class="tab" data-category="best">
+              Best Seller
+            </button>
+          </div>
+
+          <div class="slider-buttons">
+            <button class="slider-btn" id="prevBtn"
+              aria-label="Previous products">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <button class="slider-btn" id="nextBtn"
+              aria-label="Next products">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Product Cards -->
+      <div class="product-grid" id="productGrid">
+      </div>
+    </div>
+
+  </section>
+  </main>
+
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>

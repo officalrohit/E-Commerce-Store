@@ -1,0 +1,129 @@
+import { productData } from "./api.js";
+
+const productGrid = document.querySelector(".product-grid");
+const topProducts = document.querySelector(".top-products");
+
+async function renderData() {
+  const data = await productData();
+
+  function createStars(rating, maxStars = 5) {
+    let starHtml = "";
+    
+    for (let i = 0; i <= maxStars; i++) {
+      if (i <= Math.floor(rating)) {
+        starHtml += "★";
+      } else if (i === Math.ceil(rating) && rating % 1 >= 0.5) {
+        starHtml += "★";
+      } else {
+        starHtml += "☆";
+      }
+    }
+    return starHtml;
+  }
+  
+  productGrid.innerHTML = data
+    .map((e) => {
+      if (e.rating.rate > 3 && e.rating.rate < 4.7) {
+        return `<article class="product-card" data-category="featured" data-id =${e.id}>
+        <div class="product-image">
+        <img src=${e.image} alt="Floral two-piece outfit">
+        
+            <button class="wishlist-btn" aria-label="Add to wishlist">
+            <i class="fa-regular fa-heart"></i>
+            </button>
+            
+            <button class="quick-cart" aria-label="Add to cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            </button>
+            </div>
+            
+            <div class="product-details">
+            <div class="stars">${createStars(e.rating.rate)}</div>
+            <h3>${e.title}</h3>
+            
+            <div class="price">
+            <del>$${(e.price + (e.price * 10) / 100).toFixed(2)}</del>
+            <span>$${e.price}</span>
+            </div>
+            </div>
+            </article>
+            `;
+          }
+          
+
+    })
+    .join("");
+
+  function shortText(text, maxLength) {
+    if (text.length > maxLength) {
+      return text.slice(0, maxLength) + "...";
+    }
+    return text;
+  }
+
+  topProducts.innerHTML = data
+    .map((e) => {
+      if (e.rating.rate > 4.5) {
+        return `
+      <div class="seller-item">
+      <div class="seller-image">
+      <img src=${e.image} alt="Brown winter beanie">
+      </div>
+      
+      <div class="seller-info">
+      <div class="stars">${createStars(e.rating.rate)}</div>
+      <p>${shortText(e.title, 35)}</p>
+      <div class="price">
+      <del>$${(e.price + (e.price * 10) / 100).toFixed(2)}</del>
+      <span>$${e.price}</span>
+      </div>
+      </div>
+      </div>
+      `;
+      }
+    })
+    .join("");
+
+  const wishlistBtn = document.querySelectorAll(".product-card .wishlist-btn");
+  let productIdArr = []
+  let storedProductId = JSON.parse(localStorage.getItem('wishlist'))
+
+  wishlistBtn.forEach((e) => {
+    e.addEventListener("click", function () {
+      let productId = e.closest(".product-card").dataset.id;
+      
+      let index = productIdArr.indexOf(productId)
+      
+      
+      if (index === -1) {
+        productIdArr.push(productId)
+        storedProductId.includes(productId) ? e.classList.add('isActive') : null
+        localStorage.setItem('wishlist', JSON.stringify(productIdArr))
+      }else { 
+        productIdArr.splice(index, 1)
+        productIdArr.includes(productId) ? e.classList.remove('isActive') : null
+        localStorage.setItem('wishlist', JSON.stringify(productIdArr))
+      }
+      
+    });
+  });
+    wishlistActive()
+}
+
+renderData();
+
+function wishlistActive(id) {
+  let savedWishlist = JSON.parse(localStorage.getItem('wishlist'))
+
+  let element = document.querySelectorAll('.product-card')
+  
+  element.forEach(e => {
+    if (savedWishlist) { 
+      if (savedWishlist.includes(e.dataset.id)) {
+        e.querySelector('.wishlist-btn').classList.add('isActive')
+      }
+    }
+    })
+  
+  
+}
