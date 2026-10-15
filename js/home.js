@@ -8,7 +8,7 @@ async function renderData() {
 
   function createStars(rating, maxStars = 5) {
     let starHtml = "";
-    
+
     for (let i = 0; i <= maxStars; i++) {
       if (i <= Math.floor(rating)) {
         starHtml += "★";
@@ -20,7 +20,7 @@ async function renderData() {
     }
     return starHtml;
   }
-  
+
   productGrid.innerHTML = data
     .map((e) => {
       if (e.rating.rate > 3 && e.rating.rate < 4.7) {
@@ -48,9 +48,7 @@ async function renderData() {
             </div>
             </article>
             `;
-          }
-          
-
+      }
     })
     .join("");
 
@@ -85,45 +83,62 @@ async function renderData() {
     .join("");
 
   const wishlistBtn = document.querySelectorAll(".product-card .wishlist-btn");
-  let productIdArr = []
-  let storedProductId = JSON.parse(localStorage.getItem('wishlist'))
+  let productIdArr = JSON.parse(localStorage.getItem("wishlist")) || [];
 
   wishlistBtn.forEach((e) => {
     e.addEventListener("click", function () {
       let productId = e.closest(".product-card").dataset.id;
-      
-      let index = productIdArr.indexOf(productId)
-      
-      
+
+      let index = productIdArr.indexOf(productId);
+
       if (index === -1) {
-        productIdArr.push(productId)
-        storedProductId.includes(productId) ? e.classList.add('isActive') : null
-        localStorage.setItem('wishlist', JSON.stringify(productIdArr))
-      }else { 
-        productIdArr.splice(index, 1)
-        productIdArr.includes(productId) ? e.classList.remove('isActive') : null
-        localStorage.setItem('wishlist', JSON.stringify(productIdArr))
+        productIdArr.push(productId);
+        addToWishlist("wishlist", productIdArr);
+        e.classList.add("isActive");
+      } else {
+        productIdArr.splice(index, 1);
+        removeFromWishlist("wishlist", productId);
+        e.classList.remove("isActive");
       }
-      
     });
   });
-    wishlistActive()
+
+  function addToWishlist(key, newArr) {
+    let currentData = JSON.parse(localStorage.getItem(key)) || [];
+
+    newArr.map((e) => {
+      if (!currentData.includes(e)) {
+        currentData.push(e);
+      }
+    });
+    localStorage.setItem(key, JSON.stringify(currentData));
+  }
+
+  function removeFromWishlist(key, arr) {
+    let currentData = JSON.parse(localStorage.getItem(key)) || [];
+
+    let index = currentData.indexOf(arr);
+
+    if (currentData.includes(arr)) {
+      currentData.splice(index, 1);
+      localStorage.setItem("wishlist", JSON.stringify(currentData));
+    }
+  }
+  wishlistActive();
 }
 
 renderData();
 
-function wishlistActive(id) {
-  let savedWishlist = JSON.parse(localStorage.getItem('wishlist'))
+function wishlistActive() {
+  let savedWishlist = JSON.parse(localStorage.getItem("wishlist"));
 
-  let element = document.querySelectorAll('.product-card')
-  
-  element.forEach(e => {
-    if (savedWishlist) { 
+  let element = document.querySelectorAll(".product-card");
+
+  element.forEach((e) => {
+    if (savedWishlist) {
       if (savedWishlist.includes(e.dataset.id)) {
-        e.querySelector('.wishlist-btn').classList.add('isActive')
+        e.querySelector(".wishlist-btn").classList.add("isActive");
       }
     }
-    })
-  
-  
+  });
 }
