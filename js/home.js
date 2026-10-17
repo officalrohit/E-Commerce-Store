@@ -126,7 +126,8 @@ async function renderData() {
     }
   }
   wishlistActive();
-  addToCart()
+  addToCart();
+  productDetail()
 }
 
 renderData();
@@ -167,5 +168,19 @@ function addToCart() {
       }
     })
     document.querySelector('.cart-count').innerHTML = quickCart.length
+  })
+}
+
+export function productDetail() {
+  let productImgs = document.querySelectorAll('.product-image img');
+
+  productImgs.forEach(e => {
+    e.addEventListener('click', function (event) {
+      event.preventDefault(); 
+      let productId = e.closest('.product-card').dataset.id;
+
+       window.location.href = `./pages/product-details.html?id=${encodeURIComponent(productId)}`;
+    })
+    
   })
 }

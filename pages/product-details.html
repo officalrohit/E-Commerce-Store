@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title></title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  >
+
+  <link rel="stylesheet" href="/css/product-details.css">
+  <link rel="stylesheet" href="/css/toast.css">
+</head>
+
+<body>
+
+  <main class="product-page">
+
+    <!-- Product Gallery -->
+    <section class="product-gallery">
+
+      <div class="main-image">
+        <img
+          src=""
+          alt="ProductImage"
+          class="product-image"
+        >
+
+        <button class="gallery-arrow prev-arrow" type="button"
+          aria-label="Previous image">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="gallery-arrow next-arrow" type="button"
+          aria-label="Next image">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <span class="image-badge">Premium Collection</span>
+      </div>
+
+    </section>
+
+    <!-- Product Information -->
+    <section class="product-info">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a>
+        <span>/</span>
+        <a href="#">Shop</a>
+        <span>/</span>
+        <span class="current-page">Celestial Timekeeper watch</span>
+      </nav>
+
+      <div class="product-heading">
+        <span class="product-label">BESTSELLER</span>
+        <h1></h1>
+
+        <p class="product-description">
+        </p>
+      </div>
+
+      <!-- Reviews -->
+      <div class="product-reviews">
+
+        <div class="sold-count">
+          <strong>8k+</strong>
+          <span>Sold</span>
+        </div>
+
+        <span class="review-divider"></span>
+
+        <div class="rating-stars" aria-label="Rated 4.9 out of 5">
+          <span></span>
+        </div>
+
+        <p class="review-count">(4.9 from 256 reviews)</p>
+
+      </div>
+
+      <!-- Price -->
+      <div class="product-price">
+        <span class="current-price">$178.00</span>
+        <del>$238.00</del>
+        <span class="discount-badge"></span>
+      </div>
+
+      <div class="product-divider"></div>
+
+      <!-- Color and Type -->
+      <div class="options-row">
+
+        <div class="color-section">
+          <h3>Color:</h3>
+
+          <div class="color-options">
+
+            <label class="color-option" title="Silver">
+              <input type="radio" name="watch-color" value="silver">
+              <span class="color-swatch silver"></span>
+            </label>
+
+            <label class="color-option">
+              <input type="radio" name="watch-color" value="blue" checked>
+              <span class="color-swatch blue"></span>
+            </label>
+
+            <label class="color-option">
+              <input type="radio" name="watch-color" value="lime">
+              <span class="color-swatch lime"></span>
+            </label>
+
+            <label class="color-option">
+              <input type="radio" name="watch-color" value="yellow">
+              <span class="color-swatch yellow"></span>
+            </label>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="quantity-header">
+        <label for="quantity">Quantity:</label>
+
+        <a href="#size-guide" class="size-guide-link">
+          Size Guide
+        </a>
+      </div>
+
+      <div class="quantity-row">
+
+        <div class="quantity-control">
+
+          <button type="button" class="quantity-btn minus-btn"
+            aria-label="Decrease quantity">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+
+          <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            value="1"
+            min="1"
+            max="25"
+            aria-label="Product quantity"
+          >
+
+          <button type="button" class="quantity-btn plus-btn"
+            aria-label="Increase quantity">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+
+        </div>
+
+        <span class="stock-status">
+          <span class="stock-dot"></span>
+          In Stock
+        </span>
+
+      </div>
+
+      <!-- Actions -->
+      <div class="product-actions">
+
+        <button type="button" class="add-to-cart">
+          <span>Add to cart</span>
+          <span class="cart-plus">
+            <i class="fa-solid fa-plus"></i>
+          </span>
+        </button>
+
+        <button type="button" class="buy-now">
+          Buy Now
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </div>
+
+      <!-- Additional Information -->
+      <div class="product-benefits">
+
+        <div class="benefit-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <div>
+            <h4>Free Shipping</h4>
+            <p>On orders over $100</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <i class="fa-solid fa-rotate-left"></i>
+          <div>
+            <h4>Easy Returns</h4>
+            <p>Within 30 days</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <h4>Secure Payment</h4>
+            <p>100% protected</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Size Guide Dialog Target -->
+  <section class="size-guide-section" id="size-guide">
+    <h2>Watch Size Guide</h2>
+    <p>
+      Check the product specifications and wrist measurements before
+      selecting your watch.
+    </p>
+  </section>
+  <!-- Toast Notification -->
+<div class="toast-container" id="toastContainer">
+
+  <div class="toast-message" id="toastMessage" role="status" aria-live="polite">
+
+    <div class="toast-icon" id="toastIcon">
+      <i class="fa-solid fa-check"></i>
+    </div>
+
+    <div class="toast-content">
+      <h4 class="toast-title" id="toastTitle">
+        Success
+      </h4>
+
+      <p class="toast-description" id="toastDescription">
+        Item added successfully!
+      </p>
+    </div>
+
+    <button
+      class="toast-close"
+      id="toastClose"
+      type="button"
+      aria-label="Close notification"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="toast-progress"></div>
+
+  </div>
+
+</div>
+
+ <script type="module" src="/js/product-details.js"></script>
+</body>
+</html>
