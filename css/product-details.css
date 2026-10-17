@@ -943,12 +943,13 @@ img {
 
   .main-image {
     border-radius: 13px;
-    aspect-ratio: 1 / 0.92;
+    height: 360px;
   }
 
-  .watch-image {
-    padding: 4%;
+  .main-image img {
+    height: 100%;
   }
+
 
   .gallery-arrow {
     width: 36px;

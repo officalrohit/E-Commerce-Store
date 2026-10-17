@@ -1,0 +1,49 @@
+import { productData } from "./api.js";
+
+let storedWishlist = JSON.parse(localStorage.getItem("wishlist"));
+let wishlistGrid = document.querySelector(".wishlist-grid");
+
+async function render() {
+  let data = await productData();
+  document.querySelector('.saved-count').innerHTML = `${storedWishlist.length} items saved`
+  const htmlContent = storedWishlist
+    .map((item) => {
+      let match = data.find((e) => e.id == item);
+
+      if (match) {
+        return `
+        <article class="wishlist-card">
+        <div class="product-image">
+          <img src=${match.image}
+            alt="product-image">
+
+          <button class="remove-btn" type="button"
+            aria-label="Remove headphones from wishlist">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="product-details">
+          <h2>${match.title}</h2>
+
+          <div class="price-row">
+            <span class="current-price">$${match.price}</span>
+            <del>$${(match.price + (match.price * 10) / 100).toFixed(2)}</del>
+          </div>
+
+          <button class="add-cart-btn" type="button">
+            Add to Cart
+          </button>
+        </div>
+
+      </article>
+        `;
+      }
+      return "";
+    })
+    .join("");
+
+  wishlistGrid.innerHTML = htmlContent;
+}
+
+render();

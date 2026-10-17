@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Wishlist | Olivia</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  >
+
+  <link rel="stylesheet" href="/css/wishlist.css">
+</head>
+
+<body>
+
+  <main class="wishlist-page">
+
+    <!-- Wishlist Header -->
+    <header class="wishlist-header">
+
+      <div class="heading-content">
+        <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+        <h1>My Wishlist <span class="heart-icon">♡</span></h1>
+        <p class="saved-count"></p>
+      </div>
+
+      <button class="add-all-btn" type="button">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Add All to Cart</span>
+      </button>
+
+    </header>
+
+    <!-- Wishlist Products -->
+    <section class="wishlist-grid" aria-label="Saved products">
+
+      
+
+    </section>
+
+    <!-- Empty Wishlist: show later with JavaScript -->
+    <section class="empty-wishlist" hidden>
+      <div class="empty-icon">
+        <i class="fa-regular fa-heart"></i>
+      </div>
+
+      <h2>Your wishlist is waiting</h2>
+      <p>Save your favorite products and find them here anytime.</p>
+
+      <a href="index.html" class="continue-shopping">
+        Continue Shopping
+      </a>
+    </section>
+
+    <!-- Bottom Note -->
+    <footer class="wishlist-footer">
+      <i class="fa-solid fa-heart"></i>
+      <p>Keep the things you love, all in one place.</p>
+      <a href="index.html">Discover More Products <span>→</span></a>
+    </footer>
+
+  </main>
+  <script type="module" src="/js/wishlist.js"></script>
+</body>
+</html>
