@@ -1600,6 +1600,10 @@ img {
     border-radius: 11px;
   }
 
+  
+  .quick-view {
+    opacity: 1;
+  }
   .related-badge {
     top: 7px;
     left: 7px;
