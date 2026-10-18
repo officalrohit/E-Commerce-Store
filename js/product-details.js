@@ -1,17 +1,14 @@
 import { productData } from "./api.js";
 import { showToast } from "./toast.js";
 
-
-const urlParams = new URLSearchParams(
-  window.location.search
-);
+const urlParams = new URLSearchParams(window.location.search);
 
 const productId = urlParams.get("id");
 
 async function renderProduct() {
-  let data = await productData()
+  let data = await productData();
 
-    function createStars(rating, maxStars = 5) {
+  function createStars(rating, maxStars = 5) {
     let starHtml = "";
 
     for (let i = 0; i <= maxStars; i++) {
@@ -26,27 +23,39 @@ async function renderProduct() {
     return starHtml;
   }
 
-
-  data.map(e => {
+  data.map((e) => {
     if (productId == e.id) {
-      document.querySelector('.product-gallery').dataset.productCategory = `${e.category}`
-      let currentPage = document.querySelector('.current-page').textContent = `${e.title}`
-      let productImage = document.querySelector('.product-image').src = `${e.image}`
-      let productName = document.querySelector('.product-heading h1').textContent = `${e.title}`
-      let description = document.querySelector('.product-description').textContent = `${e.description}`
-      let currentPrice = document.querySelector('.current-price').textContent = `$${e.price}`
-      let mrpPrice = document.querySelector('.product-price del').textContent = `$${(e.price + (e.price * 10) / 100).toFixed(2)}`
-      let discount = document.querySelector('.discount-badge').textContent = `10% OFF`;
-      let rating = document.querySelector('.rating-stars span').innerHTML = `${createStars(e.rating.rate)}`
+      document.querySelector(".product-gallery").dataset.productCategory =
+        `${e.category}`;
+      let currentPage = (document.querySelector(".current-page").textContent =
+        `${e.title}`);
+      let productImage = (document.querySelector(".product-image").src =
+        `${e.image}`);
+      let productName = (document.querySelector(
+        ".product-heading h1",
+      ).textContent = `${e.title}`);
+      let description = (document.querySelector(
+        ".product-description",
+      ).textContent = `${e.description}`);
+      let currentPrice = (document.querySelector(".current-price").textContent =
+        `$${e.price}`);
+      let mrpPrice = (document.querySelector(".product-price del").textContent =
+        `$${(e.price + (e.price * 10) / 100).toFixed(2)}`);
+      let discount = (document.querySelector(".discount-badge").textContent =
+        `10% OFF`);
+      let rating = (document.querySelector(".rating-stars span").innerHTML =
+        `${createStars(e.rating.rate)}`);
     }
-  })
+  });
 
-  let relatedProducts = document.querySelector('.related-grid')
-  let productCategory = document.querySelector('.product-gallery').dataset.productCategory
+  let relatedProducts = document.querySelector(".related-grid");
+  let productCategory =
+    document.querySelector(".product-gallery").dataset.productCategory;
 
-  relatedProducts.innerHTML = data.map(e => {
-    if (e.category == productCategory) {
-      return `
+  relatedProducts.innerHTML = data
+    .map((e) => {
+      if (e.category == productCategory) {
+        return `
       <article class="related-card" data-id=${e.id}>
 
       <a class="related-image">
@@ -81,62 +90,76 @@ async function renderProduct() {
       </div>
 
     </article>
-      `
-    }
-  }).join('')
+      `;
+      }
+    })
+    .join("");
 
-  relatedProductsClick()
-
+  relatedProductsClick();
 }
 
-renderProduct()
+renderProduct();
 
-let plusBtn = document.querySelector('.plus-btn')
-let minusBtn = document.querySelector('.minus-btn')
+let plusBtn = document.querySelector(".plus-btn");
+let minusBtn = document.querySelector(".minus-btn");
 
-let qty = 1
-plusBtn.addEventListener('click', function () {
+let qty = 1;
+plusBtn.addEventListener("click", function () {
   if (qty < 25) {
-    qty++
-  }else {
-    showToast(`Max Qty ${qty} Allowed`)
+    qty++;
+  } else {
+    showToast(`Max Qty ${qty} Allowed`);
   }
-  document.querySelector('#quantity').value = qty
-})
+  document.querySelector("#quantity").value = qty;
+});
 
-minusBtn.addEventListener('click', function () {
+minusBtn.addEventListener("click", function () {
   if (qty > 1) {
-    qty--
+    qty--;
   }
-  document.querySelector('#quantity').value = qty
-})
+  document.querySelector("#quantity").value = qty;
+});
 
+function relatedProductsClick() {
+  let quickView = document.querySelectorAll(".quick-view");
 
+  quickView.forEach((e) => {
+    e.addEventListener("click", function () {
+      let productId = e.closest(".related-card").dataset.id;
+      window.location.href = `./product-details.html?id=${encodeURIComponent(productId)}`;
+    });
+  });
 
-  function relatedProductsClick() {
-    
-    let quickView = document.querySelectorAll('.quick-view')
-    
-    quickView.forEach(e => {
-      e.addEventListener('click', function () {
-       let productId =  e.closest('.related-card').dataset.id
-       window.location.href = `./product-details.html?id=${encodeURIComponent(productId)}`;
-      })
-    })
+  let wishlistBtns = document.querySelectorAll(".related-wishlist");
+  let savedWishlist = JSON.parse(localStorage.getItem("wishlist"));
 
-
-    let wishlistBtns = document.querySelectorAll('.related-wishlist')
-      let savedWishlist = JSON.parse(localStorage.getItem("wishlist"));
-
-    wishlistBtns.forEach(e => {
-      if (savedWishlist) {
-        if (savedWishlist.includes(e.closest('.related-card').dataset.id)) {
-          e.classList.add('isActive')
-        }
+  wishlistBtns.forEach((e) => {
+    if (savedWishlist) {
+      if (savedWishlist.includes(e.closest(".related-card").dataset.id)) {
+        e.classList.add("isActive");
       }
+    }
 
-      e.addEventListener('click', function () {
-      
-      })
-    })
-  }  
+    e.addEventListener("click", function () {
+      let getClass = e.className;
+
+      if (getClass.includes("isActive")) {
+        let productId = e.closest('.related-card').dataset.id
+        let currentData = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        let index = currentData.indexOf(productId);
+
+        if (currentData.includes(productId  )) {
+          currentData.splice(index, 1);
+          e.classList.remove('isActive')
+          localStorage.setItem("wishlist", JSON.stringify(currentData));
+        }
+      } else {
+        let currentData = JSON.parse(localStorage.getItem("wishlist")) || [];
+        currentData.push(e.closest(".related-card").dataset.id);
+        e.classList.add('isActive')
+        localStorage.setItem("wishlist", JSON.stringify(currentData));
+      }
+    });
+  });
+}

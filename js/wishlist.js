@@ -46,6 +46,7 @@ async function render() {
   wishlistGrid.innerHTML = htmlContent;
 
   openProductDetail()
+  removeFromWishlist()
 }
 
 render();
@@ -59,6 +60,26 @@ function openProductDetail() {
       let productId = e.closest('.wishlist-card').dataset.id
 
        window.location.href = `./product-details.html?id=${encodeURIComponent(productId)}`;
+    })
+  })
+}
+
+function removeFromWishlist() {
+  let removeBtns = document.querySelectorAll('.remove-btn')
+
+  removeBtns.forEach(e => {
+    e.addEventListener('click', function () {
+      let productId = e.closest('.wishlist-card').dataset.id
+        let currentData = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        let index = currentData.indexOf(productId);
+
+        if (currentData.includes(productId  )) {
+          currentData.splice(index, 1);
+          e.classList.remove('isActive')
+          localStorage.setItem("wishlist", JSON.stringify(currentData));
+          window.location.reload();
+        }
     })
   })
 }
