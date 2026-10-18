@@ -12,7 +12,7 @@ async function render() {
 
       if (match) {
         return `
-        <article class="wishlist-card">
+        <article class="wishlist-card" data-id =${match.id}>
         <div class="product-image">
           <img src=${match.image}
             alt="product-image">
@@ -44,6 +44,21 @@ async function render() {
     .join("");
 
   wishlistGrid.innerHTML = htmlContent;
+
+  openProductDetail()
 }
 
 render();
+
+function openProductDetail() {
+  let products = document.querySelectorAll('.product-image img')
+
+  products.forEach(e => {
+    e.addEventListener('click', function () {
+      event.preventDefault();
+      let productId = e.closest('.wishlist-card').dataset.id
+
+       window.location.href = `./product-details.html?id=${encodeURIComponent(productId)}`;
+    })
+  })
+}

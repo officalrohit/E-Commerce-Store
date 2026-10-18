@@ -29,6 +29,7 @@ async function renderProduct() {
 
   data.map(e => {
     if (productId == e.id) {
+      document.querySelector('.product-gallery').dataset.productCategory = `${e.category}`
       let currentPage = document.querySelector('.current-page').textContent = `${e.title}`
       let productImage = document.querySelector('.product-image').src = `${e.image}`
       let productName = document.querySelector('.product-heading h1').textContent = `${e.title}`
@@ -39,6 +40,52 @@ async function renderProduct() {
       let rating = document.querySelector('.rating-stars span').innerHTML = `${createStars(e.rating.rate)}`
     }
   })
+
+  let relatedProducts = document.querySelector('.related-grid')
+  let productCategory = document.querySelector('.product-gallery').dataset.productCategory
+
+  relatedProducts.innerHTML = data.map(e => {
+    if (e.category == productCategory) {
+      return `
+      <article class="related-card" data-id=${e.id}>
+
+      <a class="related-image">
+        <img
+          src=${e.image}
+          alt="product-image"
+          loading="lazy"
+        />
+        <button
+          class="related-wishlist"
+          type="button"
+          aria-label="Add Polo with Contrast Trims to wishlist"
+        >♡</button>
+
+        <span class="quick-view">Explore Product <span>↗</span></span>
+      </a>
+
+      <div class="related-info">
+        <a href="#" class="related-name">
+          ${e.title}
+        </a>
+
+        <div class="related-rating">
+          <span class="stars" aria-label="4 out of 5 stars">${createStars(e.rating.rate)}<span class="empty-star">★</span></span>
+        </div>
+
+        <div class="related-price">
+          <span class="current-price">$${e.price}</span>
+          <del>$${(e.price + (e.price * 10) / 100).toFixed(2)}</del>
+          <span class="discount-badge">-10%</span>
+        </div>
+      </div>
+
+    </article>
+      `
+    }
+  }).join('')
+
+  relatedProductsClick()
 
 }
 
@@ -63,3 +110,33 @@ minusBtn.addEventListener('click', function () {
   }
   document.querySelector('#quantity').value = qty
 })
+
+
+
+  function relatedProductsClick() {
+    
+    let quickView = document.querySelectorAll('.quick-view')
+    
+    quickView.forEach(e => {
+      e.addEventListener('click', function () {
+       let productId =  e.closest('.related-card').dataset.id
+       window.location.href = `./product-details.html?id=${encodeURIComponent(productId)}`;
+      })
+    })
+
+
+    let wishlistBtns = document.querySelectorAll('.related-wishlist')
+      let savedWishlist = JSON.parse(localStorage.getItem("wishlist"));
+
+    wishlistBtns.forEach(e => {
+      if (savedWishlist) {
+        if (savedWishlist.includes(e.closest('.related-card').dataset.id)) {
+          e.classList.add('isActive')
+        }
+      }
+
+      e.addEventListener('click', function () {
+      
+      })
+    })
+  }  
