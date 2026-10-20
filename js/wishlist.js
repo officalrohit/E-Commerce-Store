@@ -1,4 +1,5 @@
 import { productData } from "./api.js";
+import { showToast } from "./toast.js";
 
 let storedWishlist = JSON.parse(localStorage.getItem("wishlist"));
 let wishlistGrid = document.querySelector(".wishlist-grid");
@@ -47,6 +48,7 @@ async function render() {
 
   openProductDetail()
   removeFromWishlist()
+  addToCart()
 }
 
 render();
@@ -80,6 +82,31 @@ function removeFromWishlist() {
           localStorage.setItem("wishlist", JSON.stringify(currentData));
           window.location.reload();
         }
+    })
+  })
+}
+
+
+function addToCart() { 
+  let allCartBtns = document.querySelectorAll('.add-cart-btn')
+  let quickCart = JSON.parse(localStorage.getItem("quickCart")) || [];
+
+  allCartBtns.forEach(e => {
+    e.addEventListener('click', function () {
+      let productId = e.closest('.wishlist-card').dataset.id
+
+       let index = quickCart.indexOf(productId);
+        if (index === -1) {
+          quickCart.push(productId);
+          localStorage.setItem("quickCart", JSON.stringify(quickCart));
+          showToast("Added to Cart", "Product added successfully!");
+        } else {
+          quickCart.splice(index, 1);
+          localStorage.setItem("quickCart", JSON.stringify(quickCart));
+          showToast("Remove from Cart", "Product Remove successfully!");
+        }
+      
+      
     })
   })
 }

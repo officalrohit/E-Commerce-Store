@@ -17,7 +17,7 @@ async function render() {
 
             <div class="catalog-product-info">
               <span class="product-category">${e.category}</span>
-              <a href="product-details.html?id=201" class="catalog-product-name">
+              <a href="product-details.html?id=${e.id}" class="catalog-product-name">
                 ${e.title}
               </a>
               <span class="catalog-product-price">$${e.price}</span>

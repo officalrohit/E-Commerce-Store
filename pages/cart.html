@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | KIXY</title>
+
+    <link rel="stylesheet" href="/css/cart.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="cart-header">
+        <a href="../index.html" class="breadcrumb">
+            <span>HOME</span>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>CARTS</span>
+        </a>
+
+    </header>
+
+    <main class="cart-layout">
+
+        <!-- LEFT: CART ITEMS -->
+        <section class="cart-products">
+
+            <div class="cart-heading">
+                <div class="heading-left">
+                    <span class="heading-circle"></span>
+                    <h1>CARTS <sup>04</sup></h1>
+                </div>
+
+                <button class="delete-all-btn" type="button">
+                    <i class="fa-regular fa-trash-can"></i>
+                    DELETE ALL
+                </button>
+            </div>
+
+            <div class="cart-list">
+
+            </div>
+        </section>
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <aside class="order-summary">
+
+            <h2>SUMMARY</h2>
+
+            <div class="summary-card">
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <strong class="total-items">02 Items</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Sub total</span>
+                    <strong class="subtotal"></strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Est. Delivery</span>
+                    <strong class="delivery"></strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row tax-row">
+                    <span>Taxes</span>
+                    <strong></strong>
+                </div>
+
+                <div class="summary-row discount-row">
+                    <span>Discount</span>
+                    <strong>-$0.00</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row final-total">
+                    <span>Final payment</span>
+                    <strong class="grand-total">$96.50</strong>
+                </div>
+
+                <form class="promo-form">
+                    <input type="text" placeholder="Enter promo code" aria-label="Promo code">
+                    <button type="submit">APPLY</button>
+                </form>
+
+            </div>
+
+            <button class="checkout-btn" type="button">CHECKOUT</button>
+
+            <button class="member-checkout-btn" type="button">
+                MEMBER CHECKOUT
+            </button>
+
+            <div class="secure-payment">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Secure checkout & payment</span>
+            </div>
+
+        </aside>
+
+    </main>
+<script type="module" src="/js/cart.js"></script>
+</body>
+</html>

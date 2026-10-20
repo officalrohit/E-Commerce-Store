@@ -13,6 +13,7 @@
   >
 
   <link rel="stylesheet" href="/css/wishlist.css">
+  <link rel="stylesheet" href="/css/toast.css">
 </head>
 
 <body>
@@ -64,6 +65,40 @@
     </footer>
 
   </main>
+  
+  <!-- Toast Notification -->
+<div class="toast-container" id="toastContainer">
+
+  <div class="toast-message" id="toastMessage" role="status" aria-live="polite">
+
+    <div class="toast-icon" id="toastIcon">
+      <i class="fa-solid fa-check"></i>
+    </div>
+
+    <div class="toast-content">
+      <h4 class="toast-title" id="toastTitle">
+        Success
+      </h4>
+
+      <p class="toast-description" id="toastDescription">
+        Item added successfully!
+      </p>
+    </div>
+
+    <button
+      class="toast-close"
+      id="toastClose"
+      type="button"
+      aria-label="Close notification"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="toast-progress"></div>
+
+  </div>
+
+</div>
   <script type="module" src="/js/wishlist.js"></script>
 </body>
 </html>
