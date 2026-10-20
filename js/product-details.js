@@ -25,6 +25,7 @@ async function renderProduct() {
 
   data.map((e) => {
     if (productId == e.id) {
+      document.querySelector(".product-page").dataset.id = e.id;
       document.querySelector(".product-gallery").dataset.productCategory =
         `${e.category}`;
       let currentPage = (document.querySelector(".current-page").textContent =
@@ -144,22 +145,41 @@ function relatedProductsClick() {
       let getClass = e.className;
 
       if (getClass.includes("isActive")) {
-        let productId = e.closest('.related-card').dataset.id
-        let currentData = JSON.parse(localStorage.getItem('wishlist')) || [];
+        let productId = e.closest(".related-card").dataset.id;
+        let currentData = JSON.parse(localStorage.getItem("wishlist")) || [];
 
         let index = currentData.indexOf(productId);
 
-        if (currentData.includes(productId  )) {
+        if (currentData.includes(productId)) {
           currentData.splice(index, 1);
-          e.classList.remove('isActive')
+          e.classList.remove("isActive");
           localStorage.setItem("wishlist", JSON.stringify(currentData));
         }
       } else {
         let currentData = JSON.parse(localStorage.getItem("wishlist")) || [];
         currentData.push(e.closest(".related-card").dataset.id);
-        e.classList.add('isActive')
+        e.classList.add("isActive");
         localStorage.setItem("wishlist", JSON.stringify(currentData));
       }
     });
   });
 }
+
+let cartBtn = document.querySelector(".add-to-cart");
+
+let quickCart = JSON.parse(localStorage.getItem("quickCart")) || [];
+
+cartBtn.addEventListener("click", function () {
+  let productId = cartBtn.closest(".product-page").dataset.id;
+
+  let index = quickCart.indexOf(productId);
+  if (index === -1) {
+    quickCart.push(productId);
+    localStorage.setItem("quickCart", JSON.stringify(quickCart));
+    showToast("Added to Cart", "Product added successfully!");
+  } else {
+    quickCart.splice(index, 1);
+    localStorage.setItem("quickCart", JSON.stringify(quickCart));
+    showToast("Remove from Cart", "Product Remove successfully!");
+  }
+});
