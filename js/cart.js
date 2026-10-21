@@ -132,7 +132,7 @@ function summary() {
   itemPrices.map((e) => {
     subTotal += Number(e);
   });
-  document.querySelector(".subtotal").innerHTML = "$" + subTotal;
+  document.querySelector(".subtotal").innerHTML = "$" + (subTotal).toFixed(2);
 
   let estDelivery = Number(((subTotal * 1) / 100).toFixed(2));
   let taxes = Number((((subTotal + estDelivery) * 5) / 100).toFixed(2));
@@ -168,3 +168,9 @@ function removeItem() {
     });
   });
 }
+
+let checkoutBtn = document.querySelector('.checkout-btn')
+
+checkoutBtn.addEventListener('click', function () {
+   window.location.href = `/pages/checkout.html`;
+})
