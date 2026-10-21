@@ -2,16 +2,20 @@ import { productData } from "./api.js";
 import { showToast } from "./toast.js";
 
 let storedCart = JSON.parse(localStorage.getItem("quickCart"));
-let cartList = document.querySelector('.cart-list')
+let cartList = document.querySelector(".cart-list");
+
+document.querySelector(".cart-count").innerHTML = storedCart.length;
 
 async function render() {
   let data = await productData();
-  const htmlContent = storedCart.map((item) => {
+
+  const htmlContent = storedCart
+    .map((item) => {
       let match = data.find((e) => e.id == item);
 
       if (match) {
         return `
-            <article class="cart-item" data-id="1">
+            <article class="cart-item" data-id=${match.id}>
                     <label class="select-product">
                         <input type="checkbox">
                         <span class="custom-check">
@@ -55,9 +59,6 @@ async function render() {
                             <button class="icon-btn remove-item" aria-label="Remove item">
                                 <i class="fa-regular fa-trash-can"></i>
                             </button>
-                            <button class="icon-btn wishlist-btn" aria-label="Add to wishlist">
-                                <i class="fa-regular fa-heart"></i>
-                            </button>
 
                             <div class="quantity-control">
                                 <button class="minus-btn" aria-label="Decrease quantity">−</button>
@@ -74,66 +75,96 @@ async function render() {
     .join("");
 
   cartList.innerHTML = htmlContent;
-  qtyControl()
-  summary()
+  qtyControl();
+  summary();
+  removeItem();
 }
-
-render()
+render();
 
 function qtyControl() {
-  
   let plusBtn = document.querySelectorAll(".plus-btn");
   let minusBtn = document.querySelectorAll(".minus-btn");
-  
-  
-  
-  plusBtn.forEach(e => {
-  let qty = e.previousElementSibling.innerHTML;
-  let into = e.closest('.item-actions').querySelector('.item-price').innerHTML
 
-  e.addEventListener("click", function () {
-    if (qty < 25) {
-      qty++;
-    } else {
-      showToast(`Max Qty ${qty} Allowed`);
-    }
-    e.closest('.item-actions').querySelector('.item-price').innerHTML = into * qty
-    e.previousElementSibling.innerHTML = qty
-  summary()
-  });
-})
+  plusBtn.forEach((e) => {
+    let qty = e.previousElementSibling.innerHTML;
+    let into = e
+      .closest(".item-actions")
+      .querySelector(".item-price").innerHTML;
 
-minusBtn.forEach(e => {
-  let into = e.closest('.item-actions').querySelector('.item-price').innerHTML
-  e.addEventListener("click", function () {
-    let qty = e.nextElementSibling.innerHTML;
-  
-    if (qty > 1) {
-      qty--;
-    }
-    e.closest('.item-actions').querySelector('.item-price').innerHTML = into * qty
-    e.nextElementSibling.innerHTML = qty
-  summary()
+    e.addEventListener("click", function () {
+      if (qty < 25) {
+        qty++;
+      } else {
+        showToast(`Max Qty ${qty} Allowed`);
+      }
+      e.closest(".item-actions").querySelector(".item-price").innerHTML =
+        into * qty;
+      e.previousElementSibling.innerHTML = qty;
+      summary();
+    });
   });
-})
+
+  minusBtn.forEach((e) => {
+    let into = e
+      .closest(".item-actions")
+      .querySelector(".item-price").innerHTML;
+    e.addEventListener("click", function () {
+      let qty = e.nextElementSibling.innerHTML;
+
+      if (qty > 1) {
+        qty--;
+      }
+      e.closest(".item-actions").querySelector(".item-price").innerHTML =
+        into * qty;
+      e.nextElementSibling.innerHTML = qty;
+      summary();
+    });
+  });
 }
 
 function summary() {
-  let allProductPrice = document.querySelectorAll('.item-price')
-  let itemPrices = []
-  let subTotal = 0
+  let allProductPrice = document.querySelectorAll(".item-price");
+  let itemPrices = [];
+  let subTotal = 0;
 
-  allProductPrice.forEach(e => itemPrices.push(e.innerHTML))
+  allProductPrice.forEach((e) => itemPrices.push(e.innerHTML));
 
-  itemPrices.map(e => {
-    subTotal += Number(e)
-  })
-  document.querySelector('.subtotal').innerHTML = '$' + subTotal
+  itemPrices.map((e) => {
+    subTotal += Number(e);
+  });
+  document.querySelector(".subtotal").innerHTML = "$" + subTotal;
 
- let estDelivery = Number((subTotal * 1 / 100).toFixed(2))
- let taxes = Number(((subTotal + estDelivery) * 5 / 100).toFixed(2))
+  let estDelivery = Number(((subTotal * 1) / 100).toFixed(2));
+  let taxes = Number((((subTotal + estDelivery) * 5) / 100).toFixed(2));
 
- document.querySelector('.delivery').innerHTML = '$'+ estDelivery
- document.querySelector('.tax-row strong').innerHTML = '$' + taxes
- document.querySelector('.grand-total').innerHTML = '$' + (subTotal + estDelivery + taxes).toFixed(2)
+  document.querySelector(".delivery").innerHTML = "$" + estDelivery;
+  document.querySelector(".tax-row strong").innerHTML = "$" + taxes;
+  document.querySelector(".grand-total").innerHTML =
+    "$" + (subTotal + estDelivery + taxes).toFixed(2);
+}
+
+let deleteAll = document.querySelector(".delete-all-btn");
+
+deleteAll.addEventListener("click", function () {
+  localStorage.setItem("quickCart", JSON.stringify([]));
+  window.location.reload();
+});
+
+function removeItem() {
+  let removeBtns = document.querySelectorAll(".remove-item");
+
+  removeBtns.forEach((e) => {
+    e.addEventListener("click", function () {
+      let productId = e.closest(".cart-item").dataset.id;
+
+      let currentData = JSON.parse(localStorage.getItem("quickCart")) || [];
+      let index = currentData.indexOf(productId);
+
+      if (currentData.includes(productId)) {
+        currentData.splice(index, 1);
+        localStorage.setItem("quickCart", JSON.stringify(currentData));
+        window.location.reload();
+      }
+    });
+  });
 }
