@@ -1,6 +1,8 @@
 import { productData } from "./api.js";
 
 let catalogProductGrid = document.querySelector('.catalog-product-grid')
+let storedCart = JSON.parse(localStorage.getItem('quickCart'))
+document.querySelector('main-navbar').shadowRoot.querySelector(".cart-count").innerHTML = storedCart.length;
 
 async function render() {
   let data = await productData()

@@ -149,25 +149,27 @@ function wishlistActive() {
 function addToCart() {
   let quickCartBtns = document.querySelectorAll('.quick-cart')
   let quickCart = JSON.parse(localStorage.getItem("quickCart")) || [];
+  const navbar = document.querySelector("main-navbar");
 
   quickCartBtns.forEach(e => {
     e.addEventListener('click', function () {
       let productId = e.closest('.product-card').dataset.id
       let index = quickCart.indexOf(productId)
-
+      
       if (index === -1) {
         quickCart.push(productId);
         localStorage.setItem('quickCart', JSON.stringify(quickCart))
-        document.querySelector('.cart-count').innerHTML = quickCart.length
-        showToast( "Added to Cart","Product added successfully!")
-      }else {
+        navbar.shadowRoot.querySelector('.cart-count').innerHTML = quickCart.length
+        showToast("Added to Cart", "Product added successfully!")
+      } else {
         quickCart.splice(index, 1)
         localStorage.setItem('quickCart', JSON.stringify(quickCart))
-        document.querySelector('.cart-count').innerHTML = quickCart.length
-        showToast( "Remove from Cart","Product Remove successfully!")
+        navbar.shadowRoot.querySelector('.cart-count').innerHTML = quickCart.length
+        showToast("Remove from Cart", "Product Remove successfully!")
       }
     })
-    document.querySelector('.cart-count').innerHTML = quickCart.length
+    
+    navbar.shadowRoot.querySelector('.cart-count').innerHTML = quickCart.length
   })
 }
 
@@ -176,11 +178,11 @@ export function productDetail() {
 
   productImgs.forEach(e => {
     e.addEventListener('click', function (event) {
-      event.preventDefault(); 
+      event.preventDefault();
       let productId = e.closest('.product-card').dataset.id;
 
-       window.location.href = `./pages/product-details.html?id=${encodeURIComponent(productId)}`;
+      window.location.href = `./pages/product-details.html?id=${encodeURIComponent(productId)}`;
     })
-    
+
   })
 }

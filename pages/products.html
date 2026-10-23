@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>All Products | Olivia Fashion</title>
+    <script src="/js/navbar.js" defer></script>
 
     <link
       rel="stylesheet"
@@ -12,81 +13,10 @@
     />
 
     <link rel="stylesheet" href="/css/products.css" />
-    <link rel="stylesheet" href="/css/header.css">
   </head>
-
   <body>
-    <header class="site-header">
-
-    <!-- Top Header -->
-    <div class="top-header container">
-
-      <form class="search-bar" role="search">
-        <input
-          type="search"
-          placeholder="Search..."
-          aria-label="Search products"
-        />
-        <button type="submit" aria-label="Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-      </form>
-
-      <a href="#" class="logo" aria-label="Olivia home">
-        <img src="./images/logo.png" alt="Olivia Fashion Store" />
-      </a>
-
-      <div class="header-actions">
-        <a href="/pages/wishlist.html" aria-label="Wishlist">
-          <i class="fa-regular fa-heart"></i>
-        </a>
-
-        <a href="#" aria-label="My account">
-          <i class="fa-regular fa-user"></i>
-        </a>
-
-        <a href="./pages/cart.html" class="cart-icon" aria-label="Shopping cart">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <span class="cart-count">0</span>
-        </a>
-      </div>
-
-    </div>
-
-    <!-- Navigation -->
-    <nav class="main-nav">
-      <div class="nav-inner container">
-
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="nav-menu"
-        >
-          <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="#">Home</a></li>
-          <li><a href="#">Fashion</a></li>
-          <li><a href="#">Men</a></li>
-          <li><a href="#">Women</a></li>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Cosmetic</a></li>
-          <li><a href="./pages/products.html">Shop</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Contact Us</a></li>
-        </ul>
-
-        <p class="shipping-text">
-          Free shipping for orders over $200
-        </p>
-
-      </div>
-    </nav>
-  </header>
-    <main class="catalog-page">
+    <main-navbar></main-navbar>
+    <main class="catalog-page container">
       <!-- Breadcrumb -->
       <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
         <a href="index.html" class="back-link" aria-label="Go back">
