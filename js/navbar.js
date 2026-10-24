@@ -200,7 +200,7 @@ class MainNavbar extends HTMLElement {
             <i class="fa-regular fa-heart"></i>
           </a>
 
-          <a href="/pages/account.html" aria-label="My account">
+          <a href="/pages/login.html" aria-label="My account">
             <i class="fa-regular fa-user"></i>
           </a>
 

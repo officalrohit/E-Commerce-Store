@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eormi | Create Account</title>
+
+    <link rel="stylesheet" href="/css/login.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <main class="auth-wrapper">
+
+        <section class="auth-card">
+
+            <!-- Left Image Section -->
+            <div class="auth-visual">
+                <img
+                    src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85"
+                    alt="Fashion models"
+                    class="visual-image"
+                >
+
+                <div class="image-overlay"></div>
+
+                <a href="#" class="visual-logo">eormi<span>.</span></a>
+
+                <div class="visual-content">
+                    <span class="visual-tag">
+                        <i class="fa-solid fa-sparkles"></i>
+                        YOUR JOURNEY STARTS HERE
+                    </span>
+
+                    <h1>Make room for<br>something <span>great.</span></h1>
+
+                    <p>
+                        Create your account and discover a smarter
+                        way to manage your world.
+                    </p>
+                </div>
+
+                <div class="visual-footer">
+                    <span><i class="fa-solid fa-shield-halved"></i> Secure experience</span>
+                    <span>01 / 02</span>
+                </div>
+            </div>
+
+            <!-- Right Form Section -->
+            <div class="auth-form-section">
+
+                <div class="mobile-logo">eormi<span>.</span></div>
+
+                <div class="form-container">
+
+                    <div class="form-heading">
+                        <span class="welcome-label">WELCOME TO EORMI</span>
+                        <h2>Create an Account</h2>
+                        <p>Improve business performance<br class="desktop-break"> with Eormi dashboards.</p>
+                    </div>
+
+                    <form class="signup-form">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user input-icon"></i>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope input-icon"></i>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="password">Password</label>
+                                <span class="password-hint">Min. 8 characters</span>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Create a strong password"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <!-- Add your JS toggle functionality here -->
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    aria-label="Toggle password visibility"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="terms-row">
+                            <input type="checkbox" id="terms" name="terms" required>
+
+                            <label for="terms">
+                                I agree to the
+                                <a href="#">Terms of Service</a>
+                                and
+                                <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            <span>Create an Account</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <div class="divider">
+                            <span></span>
+                            <p>OR CONTINUE WITH</p>
+                            <span></span>
+                        </div>
+
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn google-btn">
+                                <i class="fa-brands fa-google"></i>
+                                <span>Continue with Google</span>
+                            </button>
+
+                            <button type="button" class="social-btn twitter-btn">
+                                <i class="fa-brands fa-x-twitter"></i>
+                                <span>Continue with X</span>
+                            </button>
+                        </div>
+
+                        <p class="signin-text">
+                            Already have an account?
+                            <a href="#">Sign In <i class="fa-solid fa-arrow-right"></i></a>
+                        </p>
+
+                    </form>
+                </div>
+
+                <div class="form-bottom">
+                    <span><i class="fa-solid fa-lock"></i> Your data is protected</span>
+                    <span>© 2026 Eormi</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
