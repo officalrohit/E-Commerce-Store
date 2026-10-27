@@ -1,28 +1,28 @@
-let storedData = JSON.parse(localStorage.getItem('search-items'))
+let storedData = JSON.parse(localStorage.getItem("search-items"));
 
-let productGrid = document.querySelector('.products-grid')
-let showingCount = document.querySelector('#visible-count')
+let productGrid = document.querySelector(".products-grid");
+let showingCount = document.querySelector("#visible-count");
 
+const htmlContent = storedData
+  .map((e) => {
+    showingCount.innerHTML = storedData.length;
 
-const htmlContent = storedData.map((e) => {
-  showingCount.innerHTML = storedData.length
+    function createStars(rating, maxStars = 5) {
+      let starHtml = "";
 
-  function createStars(rating, maxStars = 5) {
-    let starHtml = "";
-
-    for (let i = 0; i <= maxStars; i++) {
-      if (i <= Math.floor(rating)) {
-        starHtml += "★";
-      } else if (i === Math.ceil(rating) && rating % 1 >= 0.5) {
-        starHtml += "★";
-      } else {
-        starHtml += "☆";
+      for (let i = 0; i <= maxStars; i++) {
+        if (i <= Math.floor(rating)) {
+          starHtml += "★";
+        } else if (i === Math.ceil(rating) && rating % 1 >= 0.5) {
+          starHtml += "★";
+        } else {
+          starHtml += "☆";
+        }
       }
+      return starHtml;
     }
-    return starHtml;
-  }
 
- return `
+    return `
        <article class="product-card" data-product-id=${e.id}>
 
                         <div class="product-image-wrap">
@@ -63,15 +63,16 @@ const htmlContent = storedData.map((e) => {
 
                             <div class="product-price">
                                 <span class="current-price">$${e.price}</span>
-                                <span class="old-price">$${(e.price * 10 / 100 + e.price).toFixed(2)}</span>
+                                <span class="old-price">$${((e.price * 10) / 100 + e.price).toFixed(2)}</span>
                                 <span class="discount">10% OFF</span>
                             </div>
                         </div>
                     </article>
-  `
-}).join('')
-productGrid.innerHTML = htmlContent
+  `;
+  })
+  .join("");
+productGrid.innerHTML = htmlContent;
 
 if (showingCount.innerHTML == 0) {
-  document.querySelector('.empty-state').hidden = false
+  document.querySelector(".empty-state").hidden = false;
 }
