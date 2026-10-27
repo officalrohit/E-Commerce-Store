@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Results | Olivia Fashion Store</title>
+
+    <link rel="stylesheet" href="/css/search.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Your existing navbar component -->
+    <main-navbar></main-navbar>
+
+    <main class="search-page">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Search Results</span>
+        </nav>
+
+        <!-- Search Heading -->
+        <section class="search-heading">
+            <div class="heading-content">
+                <span class="eyebrow">FIND YOUR STYLE</span>
+
+                <h1>Search <span>Results</span></h1>
+
+                <p class="results-description">
+                    Discover pieces you'll love, selected just for you.
+                </p>
+            </div>
+
+            <!-- JS can update this query -->
+            <div class="search-summary">
+                <span class="summary-label">Showing results for</span>
+
+                <h2 id="search-query">Women's Fashion</h2>
+
+                <p>
+                    <strong id="results-count">12</strong>
+                    products found
+                </p>
+            </div>
+        </section>
+
+        <!-- Search Bar -->
+        <section class="search-toolbar">
+            <form class="results-search-form" id="results-search-form" role="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="results-search-input"
+                    name="q"
+                    placeholder="Search for products, brands..."
+                    aria-label="Search products"
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="toolbar-right">
+                <button type="button" class="filter-toggle" id="filter-toggle">
+                    <i class="fa-solid fa-sliders"></i>
+                    Filters
+                    <span class="filter-count" id="active-filter-count">0</span>
+                </button>
+
+                <label class="sort-control">
+                    <span>Sort by</span>
+
+                    <select id="sort-products" name="sort">
+                        <option value="featured">Featured</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+
+        <!-- Main Results Layout -->
+        <section class="results-layout">
+
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar" id="filters-sidebar">
+
+                <div class="filter-heading">
+                    <h2>Filters</h2>
+                    <button type="button" id="clear-filters">Clear all</button>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Category</h3>
+
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="clothing">
+                        <span>Clothing</span>
+                        <small>(24)</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="dresses">
+                        <span>Dresses</span>
+                        <small>(12)</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="tops">
+                        <span>Tops & Shirts</span>
+                        <small>(18)</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="accessories">
+                        <span>Accessories</span>
+                        <small>(9)</small>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+
+                    <label class="price-input-label" for="min-price">
+                        Minimum price
+                    </label>
+                    <input
+                        class="price-input"
+                        type="number"
+                        id="min-price"
+                        placeholder="₹ 0"
+                        min="0"
+                    >
+
+                    <label class="price-input-label" for="max-price">
+                        Maximum price
+                    </label>
+                    <input
+                        class="price-input"
+                        type="number"
+                        id="max-price"
+                        placeholder="₹ 10,000"
+                        min="0"
+                    >
+
+                    <button type="button" class="apply-price-btn" id="apply-price">
+                        Apply Price
+                    </button>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Availability</h3>
+
+                    <label class="filter-option">
+                        <input type="checkbox" name="availability" value="in-stock">
+                        <span>In Stock</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" name="availability" value="sale">
+                        <span>On Sale</span>
+                    </label>
+                </div>
+
+                <div class="filter-note">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <div>
+                        <strong>Free Shipping</strong>
+                        <p>On orders over ₹1,999</p>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Product Results -->
+            <div class="results-content">
+
+                <div class="products-topline">
+                    <p>
+                        Showing
+                        <strong id="visible-count">0</strong>
+                        of
+                        <strong id="total-count">All</strong>
+                        products
+                    </p>
+
+                    <button type="button" class="mobile-clear" id="mobile-clear-filters">
+                        Clear filters
+                    </button>
+                </div>
+
+                <div class="products-grid" id="products-grid">
+
+                </div>
+
+                <!-- No Results State: JS can toggle this -->
+                <div class="empty-state" id="empty-state" hidden>
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h2>No products found</h2>
+
+                    <p>
+                        We couldn't find anything matching your search.
+                        Try another keyword or remove some filters.
+                    </p>
+
+                    <a href="/pages/products.html" class="back-to-shop">Continue Shopping</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bottom Newsletter -->
+        <section class="newsletter">
+            <div class="newsletter-content">
+                <span class="eyebrow">A LITTLE SOMETHING EXTRA</span>
+                <h2>Good style. Great surprises.</h2>
+                <p>Join our newsletter for new arrivals, special offers and more.</p>
+            </div>
+
+            <form class="newsletter-form">
+                <label class="visually-hidden" for="newsletter-email">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="newsletter-email"
+                    placeholder="Enter your email address"
+                >
+
+                <button type="submit">Subscribe <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Olivia Fashion Store. All rights reserved.</p>
+
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <!-- Load your custom element definition before any JS that uses it -->
+    <script src="/js/navbar.js" defer></script>
+    <script type="module" src="/js/search.js"></script>
+
+</body>
+</html>

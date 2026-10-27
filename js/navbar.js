@@ -10,6 +10,7 @@ class MainNavbar extends HTMLElement {
     this.render();
   }
 
+
   render() {
     this.shadowRoot.innerHTML = `
     <!-- 1. Import FontAwesome inside the Shadow DOM so your icons display -->
@@ -184,8 +185,8 @@ class MainNavbar extends HTMLElement {
       <!-- Top Header -->
       <div class="top-header container">
         <form class="search-bar" role="search">
-          <input type="search" placeholder="Search..." aria-label="Search products" />
-          <button type="submit" aria-label="Search">
+          <input type="search" class= "search-input" placeholder="Search..." aria-label="Search products" />
+          <button type="button" aria-label="Search" class= 'search-btn'>
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
         </form>
