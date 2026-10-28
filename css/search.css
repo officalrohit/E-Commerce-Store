@@ -934,37 +934,6 @@ img {
 }
 
 /* =========================
-   13. FOOTER
-========================= */
-
-.site-footer {
-    width: min(1440px, 100%);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin: 0 auto;
-    padding: 24px 5.2%;
-    border-top: 1px solid #eeece8;
-    color: #929ca3;
-    font-size: 10px;
-}
-
-.footer-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.footer-links a {
-    transition: color 0.2s ease;
-}
-
-.footer-links a:hover {
-    color: var(--primary);
-}
-
-/* =========================
    14. ANIMATIONS
 ========================= */
 

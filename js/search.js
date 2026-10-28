@@ -34,12 +34,6 @@ const htmlContent = storedData
                                     loading="lazy"
                                 >
                             </a>
-
-
-                            <button class="wishlist-btn" type="button" aria-label="Add to wishlist" data-product-id=${e.id}>
-                                <i class="fa-regular fa-heart"></i>
-                            </button>
-
                             <a href="/pages/product-details.html?id=${e.id}">   
                             <button class="quick-view-btn" type="button" data-product-id=${e.id}>
                             Quick View
