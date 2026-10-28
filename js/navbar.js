@@ -1,243 +1,509 @@
+
 class MainNavbar extends HTMLElement {
   constructor() {
     super();
-    // Attach a shadow DOM to encapsulate styles and markup
     this.attachShadow({ mode: "open" });
   }
 
-  // Lifecycle method called when the component is added to the DOM
   connectedCallback() {
     this.render();
+    this.setupEvents();
   }
 
+  setupEvents() {
+    const shadow = this.shadowRoot;
+
+    // Mobile hamburger menu
+    const menuToggle = shadow.querySelector(".menu-toggle");
+    const navMenu = shadow.querySelector(".nav-menu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // Close menu after selecting a link
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    // Search functionality
+    const searchForm = shadow.querySelector(".search-bar");
+    const searchInput = shadow.querySelector(".search-input");
+    const searchButton = shadow.querySelector(".search-btn");
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const query = searchInput.value.trim();
+
+      if (query) {
+        window.location.href =
+          `/pages/search.html?q=${encodeURIComponent(query)}`;
+      }
+    });
+
+    searchButton.addEventListener("click", () => {
+      searchForm.requestSubmit();
+    });
+  }
 
   render() {
     this.shadowRoot.innerHTML = `
-    <!-- 1. Import FontAwesome inside the Shadow DOM so your icons display -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      >
 
-    <style>
-    .container {
-     width: min(100% - 40px, 1400px);
-      margin-inline: auto;
-    }
-    .top-header {
-      min-height: 60px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      align-items: center;
-      position: relative;
-    }
+      <style>
+        * {
+          box-sizing: border-box;
+        }
 
-    .search-bar {
-      display: flex;
-      align-items: center;
-      width: 280px;
-      height: 30px;
-      border: 1px solid #e3dfdc;
-      border-radius: 30px;
-      overflow: hidden;
-    }
+        :host {
+          display: block;
+          width: 100%;
+          font-family: Arial, sans-serif;
+          position: relative;
+          z-index: 1000;
+        }
 
-    .search-bar input {
-      width: 100%;
-      min-width: 0;
-      border: none;
-      outline: none;
-      padding: 0 12px;
-      font-size: 13px;
-      background: transparent;
-    }
+        /* =================================
+           ORIGINAL DESKTOP LAYOUT
+        ================================= */
 
-    .search-bar input::placeholder {
-      color: #999;
-    }
+        .container {
+          width: min(100% - 40px, 1400px);
+          margin-inline: auto;
+        }
 
-    .search-bar button {
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border: none;
-      border-radius: 50%;
-      background: #8d776a; 
-      color: white;
-      font-size: 10px;
-      cursor: pointer;
-    }
+        .top-header {
+          min-height: 60px;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          align-items: center;
+          position: relative;
+        }
 
-    .logo {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+        .search-bar {
+          display: flex;
+          align-items: center;
+          width: 280px;
+          height: 30px;
+          border: 1px solid #e3dfdc;
+          border-radius: 30px;
+          overflow: hidden;
+        }
 
-    .logo img {
-      display: block;
-      width: 150px;
-      max-height: 38px;
-      object-fit: contain;
-    }
+        .search-bar input {
+          width: 100%;
+          min-width: 0;
+          height: 100%;
+          border: none;
+          outline: none;
+          padding: 0 12px;
+          font-size: 13px;
+          background: transparent;
+        }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 15px;
-      color: #777;
-    }
+        .search-bar input::placeholder {
+          color: #999;
+        }
 
-    .header-actions a {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      transition: color 0.2s ease;
-      color: #777;
-      text-decoration: none;
-    }
+        .search-bar button {
+          flex-shrink: 0;
+          width: 30px;
+          height: 30px;
+          border: none;
+          border-radius: 50%;
+          background: #8d776a;
+          color: white;
+          font-size: 10px;
+          cursor: pointer;
+        }
 
-    .header-actions a:hover {
-      color: var(--dark-brown, #5C3A1A);
-    }
+        .search-bar button:hover {
+          background: #6e584c;
+        }
 
-    .cart-count {
-      position: absolute;
-      top: -8px;
-      right: -9px;
-      display: grid;
-      place-items: center;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #8d776a;
-      color: white;
-      font-size: 8px;
-    }
+        .logo {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
 
-    /* ---------- Navigation ---------- */
+        .logo img {
+          display: block;
+          width: 150px;
+          max-height: 38px;
+          object-fit: contain;
+        }
 
-    .main-nav {
-      background: #8d776a;
-      color: white;
-    }
+        .header-actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 15px;
+          color: #777;
+        }
 
-    .nav-inner {
-      min-height: 25px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1200px; /* Optional fallback container styling */
-      margin: 0 auto;
-      padding: 0 15px;
-    }
+        .header-actions a {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          transition: color 0.2s ease;
+          color: #777;
+          text-decoration: none;
+        }
 
-    .menu-toggle {
-      display: none;
-      border: none;
-      background: transparent;
-      color: white;
-      font-size: 16px;
-    }
+        .header-actions a:hover {
+          color: var(--dark-brown, #5C3A1A);
+        }
 
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 30px; /* Adjusted gap to fit items nicely */
-      flex: 1;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
+        .cart-count {
+          position: absolute;
+          top: -8px;
+          right: -9px;
+          display: grid;
+          place-items: center;
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: #8d776a;
+          color: white;
+          font-size: 8px;
+        }
 
-    .nav-menu li {
-      display: flex;
-      align-items: center;
-    }
+        /* Navigation */
 
-    .nav-menu a {
-      display: block;
-      padding: 7px 0;
-      white-space: nowrap;
-      font-size: 13px;
-      transition: opacity 0.2s ease;
-      color: white;
-      text-decoration: none;
-    }
+        .main-nav {
+          background: #8d776a;
+          color: white;
+        }
 
-    .nav-menu a:hover {
-      opacity: 0.7;
-    }
+        .nav-inner {
+          min-height: 25px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 15px;
+          position: relative;
+        }
 
-    .shipping-text {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      margin-left: 15px;
-      padding-left: 10px;
-      border-left: 1px solid rgba(255, 255, 255, 0.35);
-      white-space: nowrap;
-      font-size: 13px;
-    }
-    </style>
+        .menu-toggle {
+          display: none;
+          border: none;
+          background: transparent;
+          color: white;
+          font-size: 16px;
+          cursor: pointer;
+        }
 
-    <header class="site-header">
-      <!-- Top Header -->
-      <div class="top-header container">
-        <form class="search-bar" role="search">
-          <input type="search" class= "search-input" placeholder="Search..." aria-label="Search products" />
-          <button type="button" aria-label="Search" class= 'search-btn'>
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
-        </form>
+        .nav-menu {
+          display: flex;
+          align-items: center;
+          gap: 30px;
+          flex: 1;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
 
-        <!-- Fixed logo image path to absolute root path -->
-        <a href="/" class="logo" aria-label="Olivia home">
-          <img src="/images/logo.png" alt="Olivia Fashion Store" />
-        </a>
+        .nav-menu li {
+          display: flex;
+          align-items: center;
+        }
 
-        <div class="header-actions">
-          <a href="/pages/wishlist.html" aria-label="Wishlist">
-            <i class="fa-regular fa-heart"></i>
+        .nav-menu a {
+          display: block;
+          padding: 7px 0;
+          white-space: nowrap;
+          font-size: 13px;
+          transition: opacity 0.2s ease;
+          color: white;
+          text-decoration: none;
+        }
+
+        .nav-menu a:hover {
+          opacity: 0.7;
+        }
+
+        .shipping-text {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          margin-left: 15px;
+          padding-left: 10px;
+          border-left: 1px solid rgba(255, 255, 255, 0.35);
+          white-space: nowrap;
+          font-size: 13px;
+        }
+
+        /* =================================
+           TABLET & MOBILE ONLY
+           Desktop rules above stay unchanged
+        ================================= */
+
+        @media (max-width: 768px) {
+
+          /* Logo and action icons stay on first row */
+          .top-header {
+            grid-template-columns: 1fr auto;
+            column-gap: 12px;
+            row-gap: 10px;
+            padding-top: 12px;
+          }
+
+          .logo {
+            grid-column: 1;
+            grid-row: 1;
+            justify-content: flex-start;
+          }
+
+          .header-actions {
+            grid-column: 2;
+            grid-row: 1;
+            gap: 16px;
+          }
+
+          .logo img {
+            width: 125px;
+            max-width: 100%;
+          }
+
+          /* Search bar moves to second row */
+          .search-bar {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            width: 100%;
+            height: 36px;
+            margin-bottom: 12px;
+          }
+
+          .search-bar button {
+            width: 34px;
+            height: 34px;
+          }
+
+          /* Mobile navigation bar */
+          .nav-inner {
+            min-height: 44px;
+            gap: 10px;
+          }
+
+          .menu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 5px;
+          }
+
+          .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+          }
+
+          .shipping-text {
+            margin-left: auto;
+            padding-left: 0;
+            border-left: none;
+            font-size: 11px;
+            white-space: normal;
+            text-align: right;
+            line-height: 1.4;
+          }
+
+          /* Dropdown navigation */
+          .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            flex: none;
+
+            padding: 6px 20px 12px;
+            background: #8d776a;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
+
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-8px);
+
+            transition:
+              opacity 0.25s ease,
+              transform 0.25s ease,
+              visibility 0.25s ease;
+          }
+
+          .nav-menu.is-open {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+          }
+
+          .nav-menu li {
+            display: block;
+            width: 100%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+          }
+
+          .nav-menu li:last-child {
+            border-bottom: none;
+          }
+
+          .nav-menu a {
+            display: block;
+            width: 100%;
+            padding: 12px 0;
+            white-space: normal;
+            font-size: 13px;
+          }
+        }
+
+        /* Small mobile screens */
+
+        @media (max-width: 420px) {
+          .container {
+            width: calc(100% - 24px);
+          }
+
+          .logo img {
+            width: 105px;
+          }
+
+          .header-actions {
+            gap: 12px;
+          }
+
+          .header-actions a {
+            font-size: 18px;
+          }
+
+          .shipping-text {
+            max-width: 190px;
+            font-size: 10px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            transition-duration: 0.01ms !important;
+          }
+        }
+      </style>
+
+      <header class="site-header">
+
+        <!-- Top Header -->
+        <div class="top-header container">
+
+          <form class="search-bar" role="search">
+            <input
+              type="search"
+              class="search-input"
+              placeholder="Search..."
+              aria-label="Search products"
+            >
+
+            <button
+              type="submit"
+              aria-label="Search"
+              class="search-btn"
+            >
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+
+          <a href="/" class="logo" aria-label="Olivia home">
+            <img src="/images/logo.png" alt="Olivia Fashion Store">
           </a>
 
-          <a href="/pages/login.html" aria-label="My account">
-            <i class="fa-regular fa-user"></i>
-          </a>
+          <div class="header-actions">
 
-          <a href="/pages/cart.html" class="cart-icon" aria-label="Shopping cart">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span class="cart-count">0</span>
-          </a>
+            <a href="/pages/wishlist.html" aria-label="Wishlist">
+              <i class="fa-regular fa-heart"></i>
+            </a>
+
+            <a href="/pages/login.html" aria-label="My account">
+              <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a
+              href="/pages/cart.html"
+              class="cart-icon"
+              aria-label="Shopping cart"
+            >
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="cart-count">0</span>
+            </a>
+
+          </div>
         </div>
-      </div>
 
-      <!-- Navigation -->
-      <nav class="main-nav">
-        <div class="nav-inner container">
-          <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
+        <!-- Navigation -->
+        <nav class="main-nav" aria-label="Main navigation">
 
-          <ul class="nav-menu" id="nav-menu">
-            <li><a href="/">Home</a></li>
-            <li><a href="/pages/fashion.html">Fashion</a></li>
-            <li><a href="/pages/men.html">Men</a></li>
-            <li><a href="/pages/women.html">Women</a></li>
-            <li><a href="/pages/about.html">About Us</a></li>
-            <li><a href="/pages/cosmetic.html">Cosmetic</a></li>
-            <li><a href="/pages/products.html">Shop</a></li>
-            <li><a href="/pages/blog.html">Blog</a></li>
-            <li><a href="/pages/contact.html">Contact Us</a></li>
-          </ul>
+          <div class="nav-inner container">
 
-          <p class="shipping-text">Free shipping for orders over $200</p>
-        </div>
-      </nav>
-    </header>
+            <button
+              class="menu-toggle"
+              type="button"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+              aria-controls="nav-menu"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+              <li><a href="/">Home</a></li>
+              <li><a href="/pages/fashion.html">Fashion</a></li>
+              <li><a href="/pages/men.html">Men</a></li>
+              <li><a href="/pages/women.html">Women</a></li>
+              <li><a href="/pages/about.html">About Us</a></li>
+              <li><a href="/pages/cosmetic.html">Cosmetic</a></li>
+              <li><a href="/pages/products.html">Shop</a></li>
+              <li><a href="/pages/blog.html">Blog</a></li>
+              <li><a href="/pages/contact.html">Contact Us</a></li>
+            </ul>
+
+            <p class="shipping-text">
+              Free shipping for orders over $200
+            </p>
+
+          </div>
+        </nav>
+
+      </header>
     `;
-  } // Fixed: Removed the misplaced semicolon here!
+  }
 }
 
-// 4. Register the custom element to the browser
-customElements.define("main-navbar", MainNavbar);
+if (!customElements.get("main-navbar")) {
+  customElements.define("main-navbar", MainNavbar);
+}
