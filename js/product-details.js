@@ -167,19 +167,34 @@ function relatedProductsClick() {
 
 let cartBtn = document.querySelector(".add-to-cart");
 
-let quickCart = JSON.parse(localStorage.getItem("quickCart")) || [];
 
 cartBtn.addEventListener("click", function () {
+  let quickCart = JSON.parse(localStorage.getItem("quickCart")) || [];
   let productId = cartBtn.closest(".product-page").dataset.id;
+  let productQty = cartBtn.closest(".product-info").querySelector("#quantity").value;
 
-  let index = quickCart.indexOf(productId);
-  if (index === -1) {
-    quickCart.push(productId);
-    localStorage.setItem("quickCart", JSON.stringify(quickCart));
-    showToast("Added to Cart", "Product added successfully!");
-  } else {
-    quickCart.splice(index, 1);
-    localStorage.setItem("quickCart", JSON.stringify(quickCart));
-    showToast("Remove from Cart", "Product Remove successfully!");
-  }
+  let cartItems = [];
+
+    let matched = quickCart.some(e => e.id === productId)
+    
+    if (matched) {
+      localStorage.setItem("quickCart", JSON.stringify(cartItems));
+      showToast("Remove from Cart", "Product Remove successfully!");
+      cartBtn.innerHTML = ` <span>Add to cart</span>
+          <span class="cart-plus">
+            <i class="fa-solid fa-plus"></i>
+          </span>`
+    } else {
+      cartItems.push({
+        id: productId,
+        qty: productQty,
+      });
+      
+      localStorage.setItem("quickCart", JSON.stringify(cartItems));
+      showToast("Added to Cart", "Product added successfully!");
+      cartBtn.innerHTML = ` <span>Remove from cart</span>
+          <span class="cart-minus">
+          <i class="fa-solid fa-minus"></i>
+          </span>`
+    }
 });
