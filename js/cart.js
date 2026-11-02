@@ -8,11 +8,11 @@ document.querySelector('main-navbar').shadowRoot.querySelector(".cart-count").in
 
 async function render() {
   let data = await productData();
-
+  
   const htmlContent = storedCart
     .map((item) => {
-      let match = data.find((e) => e.id == item);
-
+      let match = data.find((e) => e.id == item.id);
+      
       if (match) {
         return `
             <article class="cart-item" data-id=${match.id}>
@@ -62,7 +62,7 @@ async function render() {
 
                             <div class="quantity-control">
                                 <button class="minus-btn" aria-label="Decrease quantity">−</button>
-                                <span class="quantity">1</span>
+                                <span class="quantity">${item.qty}</span>
                                 <button class="plus-btn" aria-label="Increase quantity">+</button>
                             </div>
                         </div>
@@ -158,13 +158,14 @@ function removeItem() {
       let productId = e.closest(".cart-item").dataset.id;
 
       let currentData = JSON.parse(localStorage.getItem("quickCart")) || [];
-      let index = currentData.indexOf(productId);
+      let index = currentData.findIndex(e=> e.id === productId);
 
-      if (currentData.includes(productId)) {
+       if (index !== -1) {
+        console.log('if');
         currentData.splice(index, 1);
         localStorage.setItem("quickCart", JSON.stringify(currentData));
         window.location.reload();
-      }
+       }
     });
   });
 }
