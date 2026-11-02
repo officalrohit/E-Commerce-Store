@@ -154,10 +154,13 @@ function addToCart() {
   quickCartBtns.forEach(e => {
     e.addEventListener('click', function () {
       let productId = e.closest('.product-card').dataset.id
-      let index = quickCart.indexOf(productId)
+      let index = quickCart.findIndex(e => e.id === productId && e.qty === 1)
       
       if (index === -1) {
-        quickCart.push(productId);
+        quickCart.push({
+          id: productId,
+          qty: 1
+        });
         localStorage.setItem('quickCart', JSON.stringify(quickCart))
         navbar.shadowRoot.querySelector('.cart-count').innerHTML = quickCart.length
         showToast("Added to Cart", "Product added successfully!")
