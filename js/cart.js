@@ -5,6 +5,7 @@ let storedCart = JSON.parse(localStorage.getItem("quickCart"));
 let cartList = document.querySelector(".cart-list");
 
 document.querySelector('main-navbar').shadowRoot.querySelector(".cart-count").innerHTML = storedCart.length;
+document.querySelector('.total-items').innerHTML = storedCart.length + ' items'
 
 async function render() {
   let data = await productData();
@@ -87,6 +88,7 @@ function qtyControl() {
 
   plusBtn.forEach((e) => {
     let qty = e.previousElementSibling.innerHTML;
+    let productId = e.closest('.cart-item').dataset.id
     let into = e
       .closest(".item-actions")
       .querySelector(".item-price").innerHTML;
@@ -97,18 +99,20 @@ function qtyControl() {
       } else {
         showToast(`Max Qty ${qty} Allowed`);
       }
-      e.closest(".item-actions").querySelector(".item-price").innerHTML =
-        into * qty;
+      e.closest(".item-actions").querySelector(".item-price").innerHTML = into * qty;
       e.previousElementSibling.innerHTML = qty;
+
       summary();
+      updateStoredData(productId, qty)
     });
   });
 
+
+
   minusBtn.forEach((e) => {
-    let into = e
-      .closest(".item-actions")
-      .querySelector(".item-price").innerHTML;
+    let into = e.closest(".item-actions").querySelector(".item-price").innerHTML;
     e.addEventListener("click", function () {
+       let productId = e.closest('.cart-item').dataset.id
       let qty = e.nextElementSibling.innerHTML;
 
       if (qty > 1) {
@@ -118,8 +122,20 @@ function qtyControl() {
         into * qty;
       e.nextElementSibling.innerHTML = qty;
       summary();
+      updateStoredData(productId, qty)
     });
   });
+
+    function updateStoredData (id, qty) {
+          let currentCartData = JSON.parse(localStorage.getItem('quickCart')) || []
+
+      let index = currentCartData.findIndex(e => e.id === id)
+       if (index !== -1) {
+        currentCartData[index].qty = qty
+        localStorage.setItem('quickCart', JSON.stringify(currentCartData))
+       }
+      
+  }
 }
 
 function summary() {
@@ -161,7 +177,6 @@ function removeItem() {
       let index = currentData.findIndex(e=> e.id === productId);
 
        if (index !== -1) {
-        console.log('if');
         currentData.splice(index, 1);
         localStorage.setItem("quickCart", JSON.stringify(currentData));
         window.location.reload();
