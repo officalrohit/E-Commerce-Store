@@ -5,6 +5,7 @@ let storedCart = JSON.parse(localStorage.getItem("quickCart"));
 let cartList = document.querySelector(".cart-list");
 
 document.querySelector('main-navbar').shadowRoot.querySelector(".cart-count").innerHTML = storedCart.length;
+document.querySelector('.cart-count').innerHTML = storedCart.length
 document.querySelector('.total-items').innerHTML = storedCart.length + ' items'
 
 async function render() {
@@ -53,7 +54,7 @@ async function render() {
 
                     <div class="item-actions">
                     <span>
-                    $<strong class="item-price">${match.price}</strong>
+                    $<strong class="item-price" data-price=${match.price}>${match.price * item.qty}</strong>
                     </span>
 
                         <div class="action-controls">
@@ -89,9 +90,7 @@ function qtyControl() {
   plusBtn.forEach((e) => {
     let qty = e.previousElementSibling.innerHTML;
     let productId = e.closest('.cart-item').dataset.id
-    let into = e
-      .closest(".item-actions")
-      .querySelector(".item-price").innerHTML;
+    const price = e.closest(".item-actions").querySelector(".item-price").dataset.price;
 
     e.addEventListener("click", function () {
       if (qty < 25) {
@@ -99,7 +98,7 @@ function qtyControl() {
       } else {
         showToast(`Max Qty ${qty} Allowed`);
       }
-      e.closest(".item-actions").querySelector(".item-price").innerHTML = into * qty;
+      e.closest(".item-actions").querySelector(".item-price").innerHTML = price * qty;
       e.previousElementSibling.innerHTML = qty;
 
       summary();
@@ -110,7 +109,7 @@ function qtyControl() {
 
 
   minusBtn.forEach((e) => {
-    let into = e.closest(".item-actions").querySelector(".item-price").innerHTML;
+    const price = e.closest(".item-actions").querySelector(".item-price").innerHTML;
     e.addEventListener("click", function () {
        let productId = e.closest('.cart-item').dataset.id
       let qty = e.nextElementSibling.innerHTML;
@@ -118,8 +117,7 @@ function qtyControl() {
       if (qty > 1) {
         qty--;
       }
-      e.closest(".item-actions").querySelector(".item-price").innerHTML =
-        into * qty;
+      e.closest(".item-actions").querySelector(".item-price").innerHTML = price * qty;
       e.nextElementSibling.innerHTML = qty;
       summary();
       updateStoredData(productId, qty)
@@ -127,7 +125,7 @@ function qtyControl() {
   });
 
     function updateStoredData (id, qty) {
-          let currentCartData = JSON.parse(localStorage.getItem('quickCart')) || []
+      let currentCartData = JSON.parse(localStorage.getItem('quickCart')) || []
 
       let index = currentCartData.findIndex(e => e.id === id)
        if (index !== -1) {
