@@ -154,7 +154,7 @@ function addToCart() {
   quickCartBtns.forEach(e => {
     e.addEventListener('click', function () {
       let productId = e.closest('.product-card').dataset.id
-      let index = quickCart.findIndex(e => e.id === productId && e.qty === 1)
+      let index = quickCart.findIndex(e => e.id === productId)
       
       if (index === -1) {
         quickCart.push({

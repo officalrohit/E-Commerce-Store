@@ -5,6 +5,7 @@ const urlParams = new URLSearchParams(window.location.search);
 
 const productId = urlParams.get("id");
 
+
 async function renderProduct() {
   let data = await productData();
 
@@ -97,6 +98,7 @@ async function renderProduct() {
     .join("");
 
   relatedProductsClick();
+  cartCheck()
 }
 
 renderProduct();
@@ -173,12 +175,18 @@ cartBtn.addEventListener("click", function () {
   let productId = cartBtn.closest(".product-page").dataset.id;
   let productQty = cartBtn.closest(".product-info").querySelector("#quantity").value;
 
-  let cartItems = [];
+  let cartItems = JSON.parse(localStorage.getItem("quickCart")) || [];
 
     let matched = quickCart.some(e => e.id === productId)
-    
+
     if (matched) {
-      localStorage.setItem("quickCart", JSON.stringify(cartItems));
+    
+      let index = quickCart.findIndex(e => e.id === productId)
+
+      if (index !== -1) {
+         cartItems.splice(index, 1)
+      }
+        localStorage.setItem("quickCart", JSON.stringify(cartItems));
       showToast("Remove from Cart", "Product Remove successfully!");
       cartBtn.innerHTML = ` <span>Add to cart</span>
           <span class="cart-plus">
@@ -198,3 +206,18 @@ cartBtn.addEventListener("click", function () {
           </span>`
     }
 });
+
+
+function cartCheck() {
+  
+  let cartItems = JSON.parse(localStorage.getItem("quickCart")) || [];
+  
+  let matched = cartItems.some(e => e.id === productId)
+  
+  if (matched) {
+     cartBtn.innerHTML = ` <span>Remove from cart</span>
+          <span class="cart-minus">
+          <i class="fa-solid fa-minus"></i>
+          </span>`
+  }
+}
