@@ -80,6 +80,7 @@ async function render() {
   qtyControl();
   summary();
   removeItem();
+  selectedItems();
 }
 render();
 
@@ -90,7 +91,7 @@ function qtyControl() {
   plusBtn.forEach((e) => {
     let qty = e.previousElementSibling.innerHTML;
     let productId = e.closest('.cart-item').dataset.id
-    const price = e.closest(".item-actions").querySelector(".item-price").dataset.price;
+    const price = e.closest(".item-actions").querySelector(".item-price").dataset.price ;
 
     e.addEventListener("click", function () {
       if (qty < 25) {
@@ -102,14 +103,17 @@ function qtyControl() {
       e.previousElementSibling.innerHTML = qty;
 
       summary();
-      updateStoredData(productId, qty)
+      let order = JSON.parse(localStorage.getItem('order'))
+       if (order.length > 0) {
+        updateStoredData(productId, qty)
+      }
     });
   });
 
 
 
   minusBtn.forEach((e) => {
-    const price = e.closest(".item-actions").querySelector(".item-price").innerHTML;
+    const price = e.closest(".item-actions").querySelector(".item-price").dataset.price;
     e.addEventListener("click", function () {
        let productId = e.closest('.cart-item').dataset.id
       let qty = e.nextElementSibling.innerHTML;
@@ -120,7 +124,11 @@ function qtyControl() {
       e.closest(".item-actions").querySelector(".item-price").innerHTML = price * qty;
       e.nextElementSibling.innerHTML = qty;
       summary();
-      updateStoredData(productId, qty)
+      let order = JSON.parse(localStorage.getItem('order'))
+
+      if (order.length > 0) {
+        updateStoredData(productId, qty)
+      }
     });
   });
 
@@ -128,11 +136,18 @@ function qtyControl() {
       let currentCartData = JSON.parse(localStorage.getItem('quickCart')) || []
 
       let index = currentCartData.findIndex(e => e.id === id)
-       if (index !== -1) {
+      if (index !== -1) {
         currentCartData[index].qty = qty
         localStorage.setItem('quickCart', JSON.stringify(currentCartData))
-       }
+      }
       
+      let orderCurrentData = JSON.parse(localStorage.getItem('order')) || []
+
+      let orderIndex = orderCurrentData.findIndex(e => e.id === id)
+      if (index !== -1) {
+        orderCurrentData[orderIndex].qty = qty
+        localStorage.setItem('order', JSON.stringify(orderCurrentData)) 
+      }
   }
 }
 
@@ -186,5 +201,43 @@ function removeItem() {
 let checkoutBtn = document.querySelector('.checkout-btn')
 
 checkoutBtn.addEventListener('click', function () {
-   window.location.href = `/pages/checkout.html`;
+   let order = JSON.parse(localStorage.getItem('order'))
+       if (order.length > 0) {
+        window.location.href = `/pages/checkout.html`;
+      }else {
+        showToast('Please select product you want to buy')
+      }
 })
+
+function selectedItems() {
+  let allCheckboxes = document.querySelectorAll('.select-product input')
+  
+  allCheckboxes.forEach(e => {
+    localStorage.setItem('order', JSON.stringify([]))
+    e.addEventListener('click', function () {
+      let cartItemsArr = JSON.parse(localStorage.getItem('order')) || []
+      let productId = e.closest('.cart-item').dataset.id
+      let productQty = e.closest('.cart-item').querySelector('.quantity').innerHTML 
+      let productPrice = e.closest('.cart-item').querySelector('.item-price').dataset.price
+
+      if (e.checked) {
+        cartItemsArr.push({
+          id: productId,
+          qty: productQty,
+          price: productPrice * productQty
+        })
+        localStorage.setItem('order', JSON.stringify(cartItemsArr))
+      }
+      if (!e.checked) {
+        let orderCurrentData = JSON.parse(localStorage.getItem("order")) || [];
+      let index = orderCurrentData.findIndex(e=> e.id === productId);
+   
+
+       if (index !== -1) {
+        orderCurrentData.splice(index, 1);
+        localStorage.setItem("order", JSON.stringify(orderCurrentData));
+      }}
+    })
+  })
+  
+}
