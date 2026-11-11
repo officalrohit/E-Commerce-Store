@@ -54,7 +54,7 @@ async function render() {
 
                     <div class="item-actions">
                     <span>
-                    $<strong class="item-price" data-price=${match.price}>${match.price * item.qty}</strong>
+                    $<strong class="item-price" data-price=${match.price}>${(match.price * item.qty).toFixed(2)}</strong>
                     </span>
 
                         <div class="action-controls">
@@ -90,9 +90,10 @@ function qtyControl() {
 
   plusBtn.forEach((e) => {
     let qty = e.previousElementSibling.innerHTML;
+    
     let productId = e.closest('.cart-item').dataset.id
     const price = e.closest(".item-actions").querySelector(".item-price").dataset.price ;
-
+    
     e.addEventListener("click", function () {
       if (qty < 25) {
         qty++;
@@ -101,6 +102,16 @@ function qtyControl() {
       }
       e.closest(".item-actions").querySelector(".item-price").innerHTML = price * qty;
       e.previousElementSibling.innerHTML = qty;
+
+       let currentCartData = JSON.parse(localStorage.getItem('quickCart')) || []
+
+      let index = currentCartData.findIndex(e => e.id === productId)
+      
+      if (index !== -1) {
+        currentCartData[index].qty = qty
+        localStorage.setItem('quickCart', JSON.stringify(currentCartData))
+      }
+      
 
       summary();
       let order = JSON.parse(localStorage.getItem('order'))
@@ -123,6 +134,16 @@ function qtyControl() {
       }
       e.closest(".item-actions").querySelector(".item-price").innerHTML = price * qty;
       e.nextElementSibling.innerHTML = qty;
+
+      let currentCartData = JSON.parse(localStorage.getItem('quickCart')) || []
+
+      let index = currentCartData.findIndex(e => e.id === productId)
+      
+      if (index !== -1) {
+        currentCartData[index].qty = qty
+        localStorage.setItem('quickCart', JSON.stringify(currentCartData))
+      }
+      
       summary();
       let order = JSON.parse(localStorage.getItem('order'))
 
@@ -136,6 +157,7 @@ function qtyControl() {
       let currentCartData = JSON.parse(localStorage.getItem('quickCart')) || []
 
       let index = currentCartData.findIndex(e => e.id === id)
+      
       if (index !== -1) {
         currentCartData[index].qty = qty
         localStorage.setItem('quickCart', JSON.stringify(currentCartData))
