@@ -1,6 +1,6 @@
 import { productData } from "./api.js";
 
-let storedCart = JSON.parse(localStorage.getItem("quickCart"));
+let storedCart = JSON.parse(localStorage.getItem("order"));
 let cartItems = document.querySelector(".cart-items");
 
 async function render() {
@@ -10,8 +10,9 @@ async function render() {
 
   const htmlContent = storedCart
     .map((item) => {
-      let match = data.find((e) => e.id == item);
-
+      let match = data.find((e) => e.id == item.id);
+      
+      
       if (match) {
         return `
             <article class="cart-item" dataset=${match.id}>
@@ -23,14 +24,13 @@ async function render() {
             </div>
 
             <div class="product-info">
-              <span class="product-category">NEW COLLECTION</span>
               <h3>Top Coat Amon</h3>
               <p>Size: M</p>
               <p>Color: Black</p>
-              <p>Quantity: 1</p>
+              <p>Quantity: ${item.qty}</p>
             </div>
 
-            <span class="product-price">$<span>${match.price}</span></span>
+            <span class="product-price">$<span>${item.price}</span></span>
           </article>
         `;
       }
@@ -64,21 +64,61 @@ function priceSummary() {
 
   expressOption.addEventListener("click", function (evnt) {
     if (evnt.target.checked) {
-      document.querySelector(".subtotal-amt").innerHTML =
-        "$" + (total + 10).toFixed(2);
-      document.querySelector("#orderTotal").innerHTML =
-        "$" + (total + 10).toFixed(2);
+      document.querySelector(".subtotal-amt").innerHTML = "$" + (total + 10).toFixed(2);
+      document.querySelector("#orderTotal").innerHTML = "$" + (total + 10).toFixed(2);
       document.querySelector("#shippingPrice").innerHTML = "$" + 10;
     }
   });
 
   document.querySelector(".standard-option").addEventListener("click", function (evnt) {
       if (evnt.target.checked) {
-        document.querySelector(".subtotal-amt").innerHTML =
-          "$" + total.toFixed(2);
-        document.querySelector("#orderTotal").innerHTML =
-          "$" + total.toFixed(2);
+        document.querySelector(".subtotal-amt").innerHTML = "$" + total.toFixed(2);
+        document.querySelector("#orderTotal").innerHTML = "$" + total.toFixed(2);
         document.querySelector("#shippingPrice").innerHTML = "Free";
       }
     });
+
+    let couponCode = document.querySelector('#couponCode')
+    let applyBtn = document.querySelector('.applyBtn')
+
+    let promoCodes = ['first']
+
+    applyBtn.addEventListener('click', function (e) {
+      e.preventDefault()
+
+      promoCodes.map(e => {
+
+        if (e == couponCode.value) {
+          document.querySelector('#discountPrice').innerHTML = `-$ <span>10.00</span>`
+          let discount = document.querySelector('#discountPrice span').innerHTML
+          document.querySelector('#orderTotal').innerHTML = "$" + (total - discount).toFixed(2)
+        }
+        
+      })
+    })
 }
+
+
+let placeOrderBtn = document.querySelector('.place-order-btn')
+
+placeOrderBtn.addEventListener('click', function () {
+const formData = new FormData(checkoutForm)
+
+const customer = {
+  firstName: formData.get('firstName'),
+  lastName: formData.get("lastName"),
+  phone: formData.get("phone"),
+  email: formData.get("email"),
+  country: formData.get("country"),
+  city: formData.get("city"),
+  address: formData.get("address"),
+  pincode: formData.get("pincode")  
+}
+
+let orderId = 'olv'+ Math.floor( Math.random() * 1000 + 1)
+
+sessionStorage.setItem("checkoutCustomer", JSON.stringify(customer))
+window.location.href = `./order-success.html?id=${encodeURIComponent(orderId)}`;
+
+})
+

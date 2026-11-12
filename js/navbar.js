@@ -482,11 +482,7 @@ class MainNavbar extends HTMLElement {
 
             <ul class="nav-menu" id="nav-menu">
               <li><a href="/">Home</a></li>
-              <li><a href="/pages/fashion.html">Fashion</a></li>
-              <li><a href="/pages/men.html">Men</a></li>
-              <li><a href="/pages/women.html">Women</a></li>
               <li><a href="/pages/about.html">About Us</a></li>
-              <li><a href="/pages/cosmetic.html">Cosmetic</a></li>
               <li><a href="/pages/products.html">Shop</a></li>
               <li><a href="/pages/blog.html">Blog</a></li>
               <li><a href="/pages/contact.html">Contact Us</a></li>

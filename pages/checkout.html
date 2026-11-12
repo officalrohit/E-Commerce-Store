@@ -46,7 +46,7 @@
           </div>
         </div>
 
-        <form id="checkoutForm">
+        <form id="checkoutForm" action="order-success.html"  onsubmit="return false;">
 
           <!-- PERSONAL INFORMATION -->
           <section class="form-section">
@@ -148,11 +148,11 @@
               </div>
 
               <div class="form-field">
-                <label for="postalCode">ZIP / Postal code</label>
+                <label for="pincode">ZIP / Postal code</label>
                 <input
                   type="text"
-                  id="postalCode"
-                  name="postalCode"
+                  id="pincode"
+                  name="pincode"
                   placeholder="Enter PIN code"
                   autocomplete="postal-code"
                   required
@@ -305,7 +305,7 @@
             </label>
           </section>
 
-          <button type="submit" class="place-order-btn">
+          <button class="place-order-btn">
             <span>PAY & PLACE ORDER</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
@@ -345,7 +345,7 @@
               placeholder="Enter promo code"
             >
 
-            <button type="submit">APPLY</button>
+            <button class="applyBtn">APPLY</button>
           </div>
 
           <p class="coupon-message" id="couponMessage" aria-live="polite"></p>
@@ -365,7 +365,8 @@
 
           <div class="price-row discount-row">
             <span>Discount</span>
-            <span id="discountPrice">− $0.00</span>
+            <span id="discountPrice">− $
+              <span>0.00</span></span>
           </div>
 
           <div class="price-row tax-row">

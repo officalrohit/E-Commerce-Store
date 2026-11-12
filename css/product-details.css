@@ -1196,6 +1196,26 @@ img {
 
 }
 
+.cart-minus {
+
+   display: grid;
+
+   place-items: center;
+
+   width: 19px;
+
+   height: 19px;
+
+   border-radius: 50%;
+
+   background: rgb(255, 153, 153);
+
+   color: var(--primary-dark);
+
+   font-size: 9px;
+
+}
+
 .buy-now {
 
    border: 1px solid var(--primary);

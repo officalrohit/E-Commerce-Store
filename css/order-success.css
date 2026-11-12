@@ -1,0 +1,704 @@
+/* =========================================
+   ORDER SUCCESS PAGE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --success: #55b88b;
+    --success-dark: #3e9e74;
+
+    --text: #111;
+    --muted: #555;
+
+    --border: #e8e8e8;
+    --background: #f5f5f5;
+    --white: #ffffff;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
+
+    background: var(--background);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.order-success-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 50px 20px 70px;
+}
+
+
+.success-container {
+    width: 100%;
+    max-width: 650px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================================
+   SUCCESS ICON
+========================================= */
+
+.success-icon-wrapper {
+    margin-bottom: 22px;
+
+    animation: iconEntrance 0.7s cubic-bezier(.22, 1, .36, 1)
+        both;
+}
+
+
+.success-icon {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    box-shadow:
+        0 10px 25px rgba(85, 184, 139, 0.20);
+
+    animation: iconPop 0.65s cubic-bezier(.17, .89, .32, 1.49)
+        0.15s both;
+}
+
+
+.success-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+
+.checkmark {
+    fill: none;
+
+    stroke: white;
+    stroke-width: 3;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+
+    animation:
+        checkDraw 0.6s ease 0.55s forwards;
+}
+
+
+/* =========================================
+   SUCCESS CONTENT
+========================================= */
+
+.success-content {
+    width: 100%;
+
+    text-align: center;
+
+    animation:
+        contentFade 0.7s ease 0.35s both;
+}
+
+
+.success-content h1 {
+    margin-bottom: 10px;
+
+    font-size: clamp(28px, 4vw, 36px);
+
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.7px;
+}
+
+
+.success-message {
+    max-width: 500px;
+
+    margin: 0 auto 6px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+
+.success-message strong {
+    font-weight: 600;
+    color: #333;
+}
+
+
+.order-number {
+    color: #555;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+.order-number strong {
+    color: #222;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   ORDER SUMMARY
+========================================= */
+
+.order-summary {
+    width: 100%;
+
+    margin-top: 34px;
+
+    padding: 20px;
+
+    background: var(--white);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.045);
+
+    animation:
+        summaryEntrance 0.75s cubic-bezier(.22, 1, .36, 1)
+        0.5s both;
+}
+
+
+.summary-header {
+    margin-bottom: 14px;
+}
+
+
+.summary-header h2 {
+    font-size: 21px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.3px;
+}
+
+
+/* =========================================
+   ORDER ITEMS
+========================================= */
+
+.order-items {
+    width: 100%;
+}
+
+
+.order-item {
+    min-height: 64px;
+
+    display: grid;
+
+    grid-template-columns:
+        52px
+        1fr
+        auto;
+
+    align-items: center;
+
+    column-gap: 14px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.product-image {
+    width: 52px;
+    height: 52px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f3f3f3;
+
+    border-radius: 4px;
+}
+
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.35s ease;
+}
+
+
+.order-item:hover .product-image img {
+    transform: scale(1.06);
+}
+
+
+.product-info {
+    min-width: 0;
+}
+
+
+.product-info h3 {
+    margin-bottom: 2px;
+
+    color: #222;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+
+.product-info p {
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+
+.product-price {
+    white-space: nowrap;
+
+    color: #222;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================
+   TOTAL
+========================================= */
+
+.order-total {
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 30px;
+
+    padding-top: 13px;
+
+    font-size: 14px;
+}
+
+
+.order-total span {
+    font-weight: 600;
+}
+
+
+.order-total strong {
+    min-width: 60px;
+
+    text-align: right;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.success-actions {
+    margin-top: 20px;
+
+    animation:
+        buttonEntrance 0.6s ease 0.8s both;
+}
+
+
+.back-home-btn {
+    min-width: 108px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 17px;
+
+    border: 1px solid #111;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: #111;
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.back-home-btn:hover {
+    background: #111;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+.back-home-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes iconEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes iconPop {
+
+    0% {
+        transform: scale(0.45);
+    }
+
+    70% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+@keyframes checkDraw {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+
+@keyframes contentFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes summaryEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+@keyframes buttonEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 600px) {
+
+    .order-success-page {
+        padding:
+            35px
+            16px
+            50px;
+    }
+
+
+    .success-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+
+    .success-icon svg {
+        width: 38px;
+        height: 38px;
+    }
+
+
+    .success-content h1 {
+        font-size: 27px;
+    }
+
+
+    .success-message {
+        font-size: 14px;
+    }
+
+
+    .order-summary {
+        margin-top: 28px;
+
+        padding: 17px;
+
+        border-radius: 12px;
+    }
+
+
+    .summary-header h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+    .order-success-page {
+        padding:
+            28px
+            12px
+            40px;
+    }
+
+
+    .success-content h1 {
+        font-size: 24px;
+
+        letter-spacing: -0.4px;
+    }
+
+
+    .success-message {
+        font-size: 13px;
+    }
+
+
+    .order-number {
+        font-size: 13px;
+    }
+
+
+    .order-summary {
+        margin-top: 24px;
+
+        padding: 14px;
+    }
+
+
+    .order-item {
+        grid-template-columns:
+            48px
+            minmax(0, 1fr)
+            auto;
+
+        column-gap: 10px;
+    }
+
+
+    .product-image {
+        width: 48px;
+        height: 48px;
+    }
+
+
+    .product-info h3 {
+        font-size: 11px;
+    }
+
+
+    .product-info p {
+        font-size: 10px;
+    }
+
+
+    .product-price {
+        font-size: 12px;
+    }
+
+
+    .order-total {
+        gap: 20px;
+
+        font-size: 13px;
+    }
+
+
+    .order-total strong {
+        font-size: 13px;
+    }
+
+
+    .back-home-btn {
+        width: 100%;
+
+        padding: 10px 18px;
+    }
+
+}
+
+
+/* =========================================
+   VERY SMALL DEVICES
+========================================= */
+
+@media (max-width: 330px) {
+
+    .success-content h1 {
+        font-size: 22px;
+    }
+
+
+    .order-summary {
+        padding: 12px;
+    }
+
+
+    .order-item {
+        grid-template-columns:
+            44px
+            minmax(0, 1fr)
+            auto;
+
+        column-gap: 8px;
+    }
+
+
+    .product-image {
+        width: 44px;
+        height: 44px;
+    }
+
+}
