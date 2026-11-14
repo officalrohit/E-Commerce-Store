@@ -166,7 +166,7 @@ function qtyControl() {
       let orderCurrentData = JSON.parse(localStorage.getItem('order')) || []
 
       let orderIndex = orderCurrentData.findIndex(e => e.id === id)
-      if (index !== -1) {
+      if (orderIndex !== -1) {
         orderCurrentData[orderIndex].qty = qty
         localStorage.setItem('order', JSON.stringify(orderCurrentData)) 
       }
@@ -198,6 +198,7 @@ let deleteAll = document.querySelector(".delete-all-btn");
 
 deleteAll.addEventListener("click", function () {
   localStorage.setItem("quickCart", JSON.stringify([]));
+  localStorage.setItem("order", JSON.stringify([]));
   window.location.reload();
 });
 
@@ -210,12 +211,19 @@ function removeItem() {
 
       let currentData = JSON.parse(localStorage.getItem("quickCart")) || [];
       let index = currentData.findIndex(e=> e.id === productId);
-
        if (index !== -1) {
         currentData.splice(index, 1);
         localStorage.setItem("quickCart", JSON.stringify(currentData));
         window.location.reload();
        }
+
+    let orderCurrentData = JSON.parse(localStorage.getItem("order")) || [];
+      let orderIndex = orderCurrentData.findIndex(e=> e.id === productId);
+
+    if (orderIndex !== -1) {
+        orderCurrentData.splice(orderIndex, 1);
+        localStorage.setItem("order", JSON.stringify(orderCurrentData));
+    }
     });
   });
 }

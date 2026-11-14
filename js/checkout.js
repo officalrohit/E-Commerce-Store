@@ -24,9 +24,7 @@ async function render() {
             </div>
 
             <div class="product-info">
-              <h3>Top Coat Amon</h3>
-              <p>Size: M</p>
-              <p>Color: Black</p>
+              <h3>${match.title}</h3>
               <p>Quantity: ${item.qty}</p>
             </div>
 
@@ -100,8 +98,12 @@ function priceSummary() {
 
 
 let placeOrderBtn = document.querySelector('.place-order-btn')
+const checkoutForm = document.querySelector("#checkoutForm");
 
-placeOrderBtn.addEventListener('click', function () {
+
+checkoutForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
 const formData = new FormData(checkoutForm)
 
 const customer = {
@@ -120,5 +122,4 @@ let orderId = 'olv'+ Math.floor( Math.random() * 1000 + 1)
 sessionStorage.setItem("checkoutCustomer", JSON.stringify(customer))
 window.location.href = `./order-success.html?id=${encodeURIComponent(orderId)}`;
 
-})
-
+});

@@ -33,9 +33,7 @@ async function render() {
                             <p>For Women</p>
                         </div>
 
-                        <div class="product-price">
-                            $
-                            <span>${match.price * item.qty}</span>
+                        <div class="product-price">$<span>${match.price * item.qty}</span>
                         </div>
 
                     </div>
@@ -51,7 +49,7 @@ let total = 0
 allProductsPrice.forEach(e => {
    total += Number(e.innerHTML)
 
-  document.querySelector('#order-total').innerHTML = '$' + (total).toFixed(2);
+  document.querySelector('#order-total').innerHTML = '$'+ (total).toFixed(2);
   
 })
 }
