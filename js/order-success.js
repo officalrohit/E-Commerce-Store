@@ -1,9 +1,5 @@
 import { productData } from "./api.js";
-const urlParams = new URLSearchParams(window.location.search);
 
-const orderId = urlParams.get("id");
-
-document.querySelector('#order-id').innerHTML = orderId
 
 let orders = JSON.parse(localStorage.getItem('order')) || JSON.parse(sessionStorage.getItem('order'))
 let orderItems = document.querySelector('.order-items')
@@ -62,15 +58,10 @@ if (value !== null) {
   
 
   if (currentPermanentOrder < 1) {
-    localStorage.setItem('permanent_order', JSON.stringify(value))
-    console.log('if');
-    
+    localStorage.setItem('permanent_order', JSON.stringify(value))    
   }else{
-    let marge = [...currentPermanentOrder, ...value]
-    console.log(marge);
-    
+    let marge = [...currentPermanentOrder, ...value]    
     localStorage.setItem('permanent_order', JSON.stringify(marge))
-    console.log('else');
   }
   localStorage.removeItem('order')
   sessionStorage.setItem('order', JSON.stringify(value));

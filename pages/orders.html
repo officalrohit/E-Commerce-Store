@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | Olivia Fashion Store</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/orders.css">
+
+    <script src="/js/navbar.js" defer></script>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <main-navbar></main-navbar>
+
+
+    <!-- =========================
+         MY ORDERS
+    ========================== -->
+
+    <main class="orders-page">
+
+        <!-- Page Header -->
+        <section class="orders-header">
+
+            <div class="header-content">
+
+                <span class="page-label">
+                    <i class="fa-solid fa-box"></i>
+                    Your Orders
+                </span>
+
+                <h1>My Orders</h1>
+
+                <p>
+                    Track and manage all your recent orders in one place.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ORDER FILTERS
+        ========================== -->
+
+        <section class="orders-section">
+
+            <div class="orders-toolbar">
+
+                <div class="orders-count">
+                    <strong id="orders-count">3</strong>
+                    <span>Orders</span>
+                </div>
+
+                <div class="order-filter">
+
+                    <label for="order-filter">
+                        Sort by
+                    </label>
+
+                    <select id="order-filter">
+                        <option value="latest">Latest</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 ORDERS LIST
+            ========================== -->
+
+            <div class="orders-list" id="orders-list">
+
+
+                <!-- =========================
+                     ORDER CARD 1
+                ========================== -->
+
+           
+
+            </div>
+
+
+
+            <!-- =========================
+                 EMPTY ORDERS STATE
+            ========================== -->
+
+            <div class="empty-orders" id="empty-orders">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <h2>No orders yet</h2>
+
+                <p>
+                    You haven't placed any orders yet.
+                    Start shopping and your orders will appear here.
+                </p>
+
+                <a href="../index.html" class="primary-btn">
+                    Start Shopping
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <!-- Your existing footer -->
+    </footer>
+
+
+    <script type="module" src="../js/orders.js"></script>
+
+</body>
+</html>
